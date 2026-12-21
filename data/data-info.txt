@@ -1,2 +1,0 @@
-All datasets can be downloaded from Github and other databases.
-References are given to paper.
