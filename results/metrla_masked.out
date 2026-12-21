@@ -1,0 +1,63 @@
+scoring (per-seed only) ...
+  STID backbone              n=5
+  C-RevIN (unmasked stats)   n=4
+  C-RevIN (mask-aware)       n=5
+  Decomp only                n=5
+  FedGTFP (C-RevIN+Decomp)   n=5
+  C-RevIN+MoE                n=5
+  full (C1+C2+C3)            n=5
+  STID (central.)            n=5
+  STID (local)               n=5
+  fedgru                     n=5
+  bfrt                       n=5
+  neighborfl                 n=5
+  cnfgnn                     n=5
+  fedgtp                     n=5
+  fedgode                    n=5
+  feddis                     n=5
+  autofed                    n=5
+  pfedctp                    n=5
+
+================================================================================
+METR-LA, masked metric, per-seed averaged
+method                        n   MAEraw      MAE       sd     RMSE     MAPE
+--------------------------------------------------------------------------------
+STID backbone                 5    4.623    3.978    0.129    9.202     9.37
+C-RevIN (unmasked stats)      4    4.835    4.100    0.068    9.293     9.60
+C-RevIN (mask-aware)          5    4.490    3.950    0.022    9.359     9.40
+Decomp only                   5    4.587    4.005    0.040    9.290     9.37
+FedGTFP (C-RevIN+Decomp)      5    4.479    3.939    0.023    9.356     9.39
+C-RevIN+MoE                   5    4.524    3.980    0.021    9.410     9.46
+full (C1+C2+C3)               5    4.496    3.943    0.025    9.344     9.43
+STID (central.)               5    4.617    4.109    0.138    9.454     9.65
+STID (local)                  5    4.754    4.023    0.043    9.198     9.46
+fedgru                        5    4.521    4.074    0.006    9.716     9.63
+bfrt                          5    4.600    4.089    0.009    9.634     9.69
+neighborfl                    5    4.572    4.123    0.004    9.778     9.70
+cnfgnn                        5    4.525    4.062    0.011    9.641     9.59
+fedgtp                        5    5.117    4.448    0.166    9.612    10.77
+fedgode                       5    4.584    4.062    0.013    9.588     9.55
+feddis                        5    5.850    5.154    0.264   10.532    12.32
+autofed                       5    5.712    4.526    0.137    9.603    11.18
+pfedctp                       5   10.650    7.474    0.726   10.193    18.09
+
+================================================================================
+Q1  Does C-RevIN still beat the backbone under a masked metric?
+================================================================================
+  backbone -> C-RevIN (mask-aware)        -0.0280 MAE  3/5 seeds  t=-0.48 p=0.6570
+  backbone -> FedGTFP (C-RevIN+Decomp)    -0.0383 MAE  3/5 seeds  t=-0.59 p=0.5867
+
+================================================================================
+Q2  Does FedGTFP still lead every METR-LA cell?
+================================================================================
+  MAE   best=FedGTFP (C-RevIN+Decomp)       3.939   OURS BEST (gap +0.000)
+  RMSE  best=STID (local)                   9.198   beaten by STID (local) (gap +0.157)
+  MAPE  best=STID backbone                  9.367   beaten by STID backbone (gap +0.022)
+
+================================================================================
+Q3  How much of the mask-aware gain was the metric?
+================================================================================
+  reported (unmasked metric): 4.8354 -> 4.4895  = -0.3459
+  honest   (masked metric)  : 4.0997 -> 3.9496  = -0.1502
+
+written: results/metrla_masked.json

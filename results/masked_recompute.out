@@ -1,0 +1,170 @@
+loaded cache with 17 entries
+
+  scoring STID_REVIN_NORES               PEMS04    per-seed (5 files)
+  scoring STID_DECOMP_NORES              PEMS04    per-seed (5 files)
+  scoring STID_REVIN_DECOMP_NORES        PEMS04    per-seed (5 files)
+  scoring STID_REVIN_MOE_NORES           PEMS04    per-seed (5 files)
+  scoring STID_REVIN_DECOMP_MOE_NORES    PEMS04    per-seed (5 files)
+  scoring STID_CENTRAL                   PEMS04    per-seed (5 files)
+  scoring STID_LOCAL                     PEMS04    per-seed (5 files)
+  scoring fedgru                         PEMS04    combined (1 files)
+  scoring bfrt                           PEMS04    combined (1 files)
+  scoring neighborfl                     PEMS04    combined (1 files)
+  scoring cnfgnn                         PEMS04    combined (1 files)
+  scoring fedgtp                         PEMS04    combined (1 files)
+  scoring fedgode                        PEMS04    combined (1 files)
+  scoring feddis                         PEMS04    combined (1 files)
+  scoring autofed                        PEMS04    combined (1 files)
+  scoring pfedctp                        PEMS04    combined (1 files)
+  scoring STID_REVIN_NORES               PEMS08    per-seed (5 files)
+  scoring STID_DECOMP_NORES              PEMS08    per-seed (5 files)
+  scoring STID_REVIN_DECOMP_NORES        PEMS08    per-seed (5 files)
+  scoring STID_REVIN_MOE_NORES           PEMS08    per-seed (5 files)
+  scoring STID_REVIN_DECOMP_MOE_NORES    PEMS08    per-seed (5 files)
+  scoring STID_CENTRAL                   PEMS08    per-seed (5 files)
+  scoring STID_LOCAL                     PEMS08    per-seed (5 files)
+  scoring fedgru                         PEMS08    combined (1 files)
+  scoring bfrt                           PEMS08    combined (1 files)
+  scoring neighborfl                     PEMS08    combined (1 files)
+  scoring cnfgnn                         PEMS08    combined (1 files)
+  scoring fedgtp                         PEMS08    combined (1 files)
+  scoring fedgode                        PEMS08    combined (1 files)
+  scoring feddis                         PEMS08    combined (1 files)
+  scoring autofed                        PEMS08    combined (1 files)
+  scoring pfedctp                        PEMS08    combined (1 files)
+  scoring STID_REVIN_NORES               PEMS-BAY  per-seed (5 files)
+  scoring STID_DECOMP_NORES              PEMS-BAY  per-seed (5 files)
+  scoring STID_REVIN_DECOMP_NORES        PEMS-BAY  per-seed (5 files)
+  scoring STID_REVIN_MOE_NORES           PEMS-BAY  per-seed (5 files)
+  scoring STID_REVIN_DECOMP_MOE_NORES    PEMS-BAY  per-seed (5 files)
+  scoring STID_CENTRAL                   PEMS-BAY  per-seed (5 files)
+  scoring STID_LOCAL                     PEMS-BAY  per-seed (5 files)
+  scoring fedgru                         PEMS-BAY  combined (1 files)
+  scoring bfrt                           PEMS-BAY  combined (1 files)
+  scoring neighborfl                     PEMS-BAY  combined (1 files)
+  scoring cnfgnn                         PEMS-BAY  combined (1 files)
+  scoring fedgtp                         PEMS-BAY  combined (1 files)
+  scoring fedgode                        PEMS-BAY  combined (1 files)
+  scoring feddis                         PEMS-BAY  combined (1 files)
+  scoring autofed                        PEMS-BAY  combined (1 files)
+  scoring pfedctp                        PEMS-BAY  combined (1 files)
+
+cache written: results/masked_metrics.json (65 entries)
+
+====================================================================================
+PEMS04   (MAE/RMSE masked at |y|>0.1; MAPE unchanged at y>10)
+method                            n   MAEraw      MAE     dMAE  RMSEraw     RMSE     MAPE
+------------------------------------------------------------------------------------
+STID_REVIN_NORES                  5   18.762   18.743   -0.019   31.516   30.816    10.76
+STID_DECOMP_NORES                 5   19.358   19.467   +0.109   31.575   31.419    11.11
+STID_REVIN_DECOMP_NORES           5   18.740   18.769   +0.029   31.241   30.818    10.77
+STID_REVIN_MOE_NORES              5   18.636   18.673   +0.037   31.192   30.812    10.70
+STID_REVIN_DECOMP_MOE_NORES       5   18.716   18.750   +0.034   31.302   30.868    10.76
+STID_CENTRAL                      5   19.274   19.388   +0.114   31.477   31.329    11.09
+STID_LOCAL                        5   19.371   19.438   +0.067   31.567   31.269    11.07
+fedgru                            1   76.053   76.057   +0.004  101.412  101.357    54.02  <- combined
+bfrt                              1   76.102   76.102   -0.000  101.560  101.513    53.91  <- combined
+neighborfl                        1   76.059   76.063   +0.005  101.479  101.407    53.78  <- combined
+cnfgnn                            1   76.013   76.020   +0.008  101.367  101.316    53.85  <- combined
+fedgtp                            1   75.758   75.745   -0.013  101.723  101.670    52.76  <- combined
+fedgode                           1   76.127   76.097   -0.030  101.333  101.249    54.72  <- combined
+feddis                            1   77.846   77.860   +0.014  103.352  103.296    55.41  <- combined
+autofed                           1   76.268   76.280   +0.012  101.922  101.861    53.65  <- combined
+pfedctp                           1   84.383   83.975   -0.407  109.162  108.867    72.61  <- combined
+
+  *** MIXED SOURCES -- these rows are NOT comparable. ***
+  Rows marked 'combined' are scored on the seed-averaged
+  prediction, which cancels seed noise and lowers error by
+  roughly 0.04 MAE on METR-LA. Per-seed rows get no such
+  help. Pull per-seed prediction files for the combined
+  rows before putting any of this in a table.
+invalid fraction in test targets: 1.30%
+
+====================================================================================
+PEMS08   (MAE/RMSE masked at |y|>0.1; MAPE unchanged at y>10)
+method                            n   MAEraw      MAE     dMAE  RMSEraw     RMSE     MAPE
+------------------------------------------------------------------------------------
+STID_REVIN_NORES                  5   12.828   12.845   +0.016   22.665   22.548     7.40
+STID_DECOMP_NORES                 5   14.855   14.879   +0.024   24.005   23.905     8.19
+STID_REVIN_DECOMP_NORES           5   12.845   12.861   +0.015   22.723   22.605     7.42
+STID_REVIN_MOE_NORES              5   12.866   12.881   +0.015   22.728   22.610     7.44
+STID_REVIN_DECOMP_MOE_NORES       5   12.880   12.896   +0.015   22.779   22.662     7.45
+STID_CENTRAL                      5   14.314   14.336   +0.022   23.439   23.332     7.97
+STID_LOCAL                        5   15.195   15.222   +0.026   24.283   24.185     8.38
+fedgru                            1   14.743   14.764   +0.021   24.114   24.010     8.34  <- combined
+bfrt                              1   16.562   16.577   +0.014   26.112   26.024     9.50  <- combined
+neighborfl                        1   14.853   14.875   +0.022   24.297   24.198     8.44  <- combined
+cnfgnn                            1   14.687   14.706   +0.019   23.930   23.823     8.33  <- combined
+fedgtp                            1   20.553   20.536   -0.017   29.568   29.485    14.65  <- combined
+fedgode                           1   15.799   15.809   +0.010   24.626   24.524    10.06  <- combined
+feddis                            1   18.096   18.111   +0.016   27.032   26.959    11.68  <- combined
+autofed                           1   15.546   15.570   +0.024   24.967   24.887     9.02  <- combined
+pfedctp                           1   31.429   31.363   -0.065   39.994   39.893    28.98  <- combined
+
+  *** MIXED SOURCES -- these rows are NOT comparable. ***
+  Rows marked 'combined' are scored on the seed-averaged
+  prediction, which cancels seed noise and lowers error by
+  roughly 0.04 MAE on METR-LA. Per-seed rows get no such
+  help. Pull per-seed prediction files for the combined
+  rows before putting any of this in a table.
+invalid fraction in test targets: 0.36%
+
+====================================================================================
+METR-LA   (MAE/RMSE masked at |y|>0.1; MAPE unchanged at y>10)
+method                            n   MAEraw      MAE     dMAE  RMSEraw     RMSE     MAPE
+------------------------------------------------------------------------------------
+STID_REVIN_NORES                  4    4.835    4.100   -0.736   11.739    9.293     9.60
+STID_REVIN_MASK_NORES             5    4.490    3.950   -0.540   11.596    9.359     9.40
+STID_DECOMP_NORES                 5    4.587    4.005   -0.582   11.692    9.290     9.37
+STID_REVIN_DECOMP_NORES           5    4.479    3.939   -0.540   11.602    9.356     9.39
+STID_REVIN_MOE_NORES              5    4.524    3.980   -0.544   11.604    9.410     9.46
+STID_REVIN_DECOMP_MOE_NORES       5    4.496    3.943   -0.553   11.593    9.344     9.43
+STID_CENTRAL                      5    4.617    4.109   -0.508   11.677    9.454     9.65
+STID_LOCAL                        5    4.754    4.023   -0.731   11.862    9.198     9.46
+fedgru                            1    4.501    4.057   -0.445   11.770    9.685     9.59  <- combined
+bfrt                              1    4.589    4.077   -0.512   11.717    9.612     9.66  <- combined
+neighborfl                        1    4.524    4.076   -0.448   11.752    9.686     9.58  <- combined
+cnfgnn                            1    4.500    4.039   -0.462   11.725    9.606     9.54  <- combined
+fedgtp                            1    4.870    4.182   -0.688   11.701    9.173    10.15  <- combined
+fedgode                           1    4.510    3.997   -0.513   11.599    9.489     9.39  <- combined
+feddis                            1    5.151    4.501   -0.650   12.056    9.987    10.80  <- combined
+autofed                           1    5.444    4.279   -1.165   11.760    9.206    10.58  <- combined
+pfedctp                           1   10.531    7.352   -3.178   15.190    9.799    17.83  <- combined
+
+  *** MIXED SOURCES -- these rows are NOT comparable. ***
+  Rows marked 'combined' are scored on the seed-averaged
+  prediction, which cancels seed noise and lowers error by
+  roughly 0.04 MAE on METR-LA. Per-seed rows get no such
+  help. Pull per-seed prediction files for the combined
+  rows before putting any of this in a table.
+invalid fraction in test targets: 12.41%
+
+====================================================================================
+PEMS-BAY   (MAE/RMSE masked at |y|>0.1; MAPE unchanged at y>10)
+method                            n   MAEraw      MAE     dMAE  RMSEraw     RMSE     MAPE
+------------------------------------------------------------------------------------
+STID_REVIN_NORES                  5    1.582    1.578   -0.004    3.742    3.702     3.39
+STID_DECOMP_NORES                 5    1.601    1.597   -0.004    3.712    3.672     3.42
+STID_REVIN_DECOMP_NORES           5    1.580    1.576   -0.004    3.739    3.699     3.39
+STID_REVIN_MOE_NORES              5    1.588    1.583   -0.004    3.759    3.719     3.41
+STID_REVIN_DECOMP_MOE_NORES       5    1.590    1.585   -0.004    3.766    3.726     3.42
+STID_CENTRAL                      5    1.683    1.678   -0.004    3.762    3.723     3.56
+STID_LOCAL                        5    1.646    1.641   -0.004    3.762    3.722     3.50
+fedgru                            1    1.607    1.603   -0.004    3.855    3.816     3.51  <- combined
+bfrt                              1    1.628    1.623   -0.004    3.848    3.809     3.56  <- combined
+neighborfl                        1    1.624    1.620   -0.004    3.876    3.837     3.55  <- combined
+cnfgnn                            1    1.604    1.600   -0.004    3.809    3.770     3.51  <- combined
+fedgtp                            1    1.670    1.666   -0.004    3.784    3.745     3.74  <- combined
+fedgode                           1    1.643    1.639   -0.004    3.769    3.730     3.61  <- combined
+feddis                            1    2.258    2.254   -0.004    4.547    4.515     4.98  <- combined
+autofed                           1    1.950    1.945   -0.004    4.324    4.290     4.74  <- combined
+pfedctp                           1    2.434    2.430   -0.004    4.689    4.658     5.74  <- combined
+
+  *** MIXED SOURCES -- these rows are NOT comparable. ***
+  Rows marked 'combined' are scored on the seed-averaged
+  prediction, which cancels seed noise and lowers error by
+  roughly 0.04 MAE on METR-LA. Per-seed rows get no such
+  help. Pull per-seed prediction files for the combined
+  rows before putting any of this in a table.
+invalid fraction in test targets: 0.01%
+
