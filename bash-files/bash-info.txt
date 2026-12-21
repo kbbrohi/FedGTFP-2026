@@ -1,2 +1,0 @@
-for running long training on server, every baseline and all experiments for proposed model were ran using bash files.
-Here only given two samples for understanding of reviewers/users.
