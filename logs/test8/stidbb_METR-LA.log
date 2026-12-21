@@ -1,0 +1,968 @@
+============================================================
+FedGTFP: Federated Geographic Traffic Forecasting
+============================================================
+  Partition strategy: geographic_kmeans
+  Config: configurations/METR-LA_fedgtfp.conf
+  Clients: 10, Rounds: 100
+============================================================
+
+============================================================
+RUN 1/5  strategy=geographic_kmeans  seed=42
+============================================================
+[FederatedGTFP] Using GPU: NVIDIA GeForce RTX 3090 (23.6 GB)
+[FederatedGTFP] CUDA version: 12.1
+[load_data] geographic + local eval: skipping global loaders; per-client loaders only.
+Using GEOGRAPHIC data split (strategy=geographic_kmeans)
+[GeographicPartitioner.load_metadata] dataset=METR-LA N=207 coord_kind=latlng min/client=20
+[partition_kmeans] sizes: [22, 20, 21, 21, 21, 21, 20, 20, 21, 20]
+[_load_npz_single_feature] STID channels ON -> x is (B,N,3,T): [signal, time-of-day, day-of-week]
+[build_disjoint_client_loaders] client 0: 22 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 1: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 2: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 3: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 4: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 5: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 6: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 7: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 8: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 9: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_client_chebyshev_polynomials] built K=3 polynomials for 10 clients
+[compute_cross_client_edges] 471 cross-client edges; boundary sensors per client: {0: 16, 1: 20, 2: 21, 3: 18, 4: 19, 5: 21, 6: 16, 7: 12, 8: 18, 9: 18}
+
+Geographic client distribution:
+  Client 0: 22 sensors, 19347 train samples
+  Client 1: 20 sensors, 19347 train samples
+  Client 2: 21 sensors, 19347 train samples
+  Client 3: 21 sensors, 19347 train samples
+  Client 4: 21 sensors, 19347 train samples
+  Client 5: 21 sensors, 19347 train samples
+  Client 6: 20 sensors, 19347 train samples
+  Client 7: 20 sensors, 19347 train samples
+  Client 8: 21 sensors, 19347 train samples
+  Client 9: 20 sensors, 19347 train samples
+  Cross-client edges: 471
+  Heterogeneity ratio: 1.10x
+  [artifacts] boundary topology -> /opt/data/private/projects/paper2/fedgtfp/fedgtfp_results/boundary/fedgtfp-metr-la-geographic_kmeans-c10-STIDBB.json
+
+Optimization settings:
+  FedProx mu: 0.0
+  Graph regularization: False (schedule=ramp)
+  Local epochs: 1
+  Server momentum (FedAvgM): 0
+  Dropout: 0.1
+  Adaptive graph: True (emb_dim=16)
+  Loss: huber
+  Warmup rounds: 0
+  Personalization epochs: n/a (geographic)
+  Evaluation mode: local
+[create_client_models] stid: built 10 client models, total 4.27 MB
+[stid] global model params: 117,868, 0.45 MB
+Round   1/100 |   30.7s (train  28.7s, eval  2.0s) | local MAE   4.5042 RMSE  11.1382 MAPE   9.29%   <- best
+Round   2/100 |   24.9s (train  22.8s, eval  2.0s) | local MAE   4.4328 RMSE  11.0156 MAPE   9.18%   <- best
+Round   3/100 |   22.5s (train  20.5s, eval  2.0s) | local MAE   4.3952 RMSE  11.0051 MAPE   9.03%   <- best
+Round   4/100 |   24.7s (train  22.8s, eval  1.9s) | local MAE   4.3653 RMSE  10.9778 MAPE   8.96%   <- best
+Round   5/100 |   26.0s (train  24.0s, eval  2.0s) | local MAE   4.3967 RMSE  11.0270 MAPE   9.00%
+Round   6/100 |   25.8s (train  23.8s, eval  2.0s) | local MAE   4.3393 RMSE  10.9673 MAPE   8.87%   <- best
+Round   7/100 |   25.3s (train  23.3s, eval  2.0s) | local MAE   4.3414 RMSE  10.9875 MAPE   8.82%
+Round   8/100 |   21.9s (train  19.9s, eval  1.9s) | local MAE   4.3322 RMSE  10.9554 MAPE   8.82%   <- best
+Round   9/100 |   24.8s (train  22.9s, eval  1.9s) | local MAE   4.3711 RMSE  11.0126 MAPE   8.76%
+Round  10/100 |   24.6s (train  22.6s, eval  2.0s) | local MAE   4.3253 RMSE  10.9356 MAPE   8.75%   <- best
+Round  11/100 |   22.0s (train  19.9s, eval  2.0s) | local MAE   4.3375 RMSE  11.0072 MAPE   8.74%
+Round  12/100 |   22.4s (train  20.4s, eval  2.0s) | local MAE   4.3572 RMSE  11.0189 MAPE   8.75%
+Round  13/100 |   23.9s (train  21.9s, eval  2.0s) | local MAE   4.3490 RMSE  11.0446 MAPE   8.73%
+Round  14/100 |   20.7s (train  18.8s, eval  1.8s) | local MAE   4.3043 RMSE  10.9312 MAPE   8.69%   <- best
+Round  15/100 |   22.9s (train  20.9s, eval  2.0s) | local MAE   4.3331 RMSE  11.0358 MAPE   8.69%
+Round  16/100 |   22.1s (train  20.1s, eval  2.0s) | local MAE   4.3544 RMSE  11.0404 MAPE   8.63%
+Round  17/100 |   20.4s (train  18.4s, eval  2.0s) | local MAE   4.3230 RMSE  11.0046 MAPE   8.58%
+Round  18/100 |   23.6s (train  21.6s, eval  2.0s) | local MAE   4.3458 RMSE  11.0717 MAPE   8.73%
+  [plateau] no improvement for 5 rounds: LR 1.00e-03 -> 5.00e-04
+Round  19/100 |   19.5s (train  17.7s, eval  1.8s) | local MAE   4.3527 RMSE  11.0736 MAPE   8.60%
+Round  20/100 |   24.1s (train  22.3s, eval  1.9s) | local MAE   4.3184 RMSE  11.0132 MAPE   8.54%
+Round  21/100 |   22.3s (train  20.3s, eval  2.0s) | local MAE   4.3632 RMSE  11.1045 MAPE   8.54%
+Round  22/100 |   21.2s (train  19.4s, eval  1.8s) | local MAE   4.3445 RMSE  11.0789 MAPE   8.58%
+Round  23/100 |   25.0s (train  23.0s, eval  2.0s) | local MAE   4.3135 RMSE  11.0093 MAPE   8.54%
+  [plateau] no improvement for 5 rounds: LR 5.00e-04 -> 2.50e-04
+Round  24/100 |   24.3s (train  22.4s, eval  1.9s) | local MAE   4.3165 RMSE  11.0432 MAPE   8.54%
+Round  25/100 |   25.1s (train  22.8s, eval  2.3s) | local MAE   4.3226 RMSE  11.0523 MAPE   8.50%
+Round  26/100 |   25.2s (train  23.2s, eval  2.0s) | local MAE   4.3550 RMSE  11.1152 MAPE   8.52%
+Round  27/100 |   24.3s (train  22.3s, eval  2.0s) | local MAE   4.3095 RMSE  11.0293 MAPE   8.52%
+Round  28/100 |   24.2s (train  22.2s, eval  2.0s) | local MAE   4.3053 RMSE  11.0320 MAPE   8.52%
+  [plateau] no improvement for 5 rounds: LR 2.50e-04 -> 1.25e-04
+Round  29/100 |   24.4s (train  22.5s, eval  2.0s) | local MAE   4.3378 RMSE  11.1018 MAPE   8.53%
+Round  30/100 |   24.2s (train  22.3s, eval  2.0s) | local MAE   4.3171 RMSE  11.0571 MAPE   8.52%
+Round  31/100 |   23.7s (train  21.4s, eval  2.3s) | local MAE   4.3195 RMSE  11.0540 MAPE   8.51%
+Round  32/100 |   23.0s (train  21.0s, eval  2.0s) | local MAE   4.3085 RMSE  11.0211 MAPE   8.50%
+Round  33/100 |   25.9s (train  24.0s, eval  1.8s) | local MAE   4.3163 RMSE  11.0659 MAPE   8.51%
+  [plateau] no improvement for 5 rounds: LR 1.25e-04 -> 6.25e-05
+Round  34/100 |   23.7s (train  21.7s, eval  2.0s) | local MAE   4.3276 RMSE  11.0804 MAPE   8.53%
+Round  35/100 |   23.5s (train  21.5s, eval  1.9s) | local MAE   4.3196 RMSE  11.0565 MAPE   8.52%
+Round  36/100 |   23.5s (train  21.5s, eval  2.0s) | local MAE   4.3166 RMSE  11.0645 MAPE   8.54%
+Round  37/100 |   24.0s (train  22.1s, eval  1.9s) | local MAE   4.3139 RMSE  11.0559 MAPE   8.52%
+Round  38/100 |   25.3s (train  23.3s, eval  2.0s) | local MAE   4.3145 RMSE  11.0576 MAPE   8.52%
+  [plateau] no improvement for 5 rounds: LR 6.25e-05 -> 3.13e-05
+Round  39/100 |   22.9s (train  21.1s, eval  1.8s) | local MAE   4.3203 RMSE  11.0723 MAPE   8.52%
+Round  40/100 |   25.2s (train  23.3s, eval  1.9s) | local MAE   4.3142 RMSE  11.0552 MAPE   8.54%
+Round  41/100 |   22.7s (train  20.9s, eval  1.8s) | local MAE   4.3138 RMSE  11.0505 MAPE   8.54%
+Round  42/100 |   19.9s (train  18.0s, eval  1.9s) | local MAE   4.3162 RMSE  11.0602 MAPE   8.52%
+Round  43/100 |   24.6s (train  22.6s, eval  1.9s) | local MAE   4.3182 RMSE  11.0622 MAPE   8.53%
+  [plateau] no improvement for 5 rounds: LR 3.13e-05 -> 1.56e-05
+Round  44/100 |   25.0s (train  23.1s, eval  2.0s) | local MAE   4.3171 RMSE  11.0598 MAPE   8.53%
+Round  45/100 |   24.1s (train  22.1s, eval  2.0s) | local MAE   4.3200 RMSE  11.0662 MAPE   8.55%
+Round  46/100 |   21.8s (train  19.9s, eval  1.9s) | local MAE   4.3175 RMSE  11.0610 MAPE   8.54%
+Round  47/100 |   23.3s (train  21.3s, eval  2.0s) | local MAE   4.3175 RMSE  11.0592 MAPE   8.54%
+Round  48/100 |   24.2s (train  22.2s, eval  2.0s) | local MAE   4.3204 RMSE  11.0677 MAPE   8.54%
+  [plateau] no improvement for 5 rounds: LR 1.56e-05 -> 1.00e-05
+Round  49/100 |   25.2s (train  23.2s, eval  2.0s) | local MAE   4.3172 RMSE  11.0606 MAPE   8.54%
+Round  50/100 |   24.9s (train  22.9s, eval  2.0s) | local MAE   4.3180 RMSE  11.0611 MAPE   8.55%
+Round  51/100 |   23.3s (train  21.3s, eval  1.9s) | local MAE   4.3196 RMSE  11.0618 MAPE   8.55%
+Round  52/100 |   23.6s (train  21.7s, eval  1.9s) | local MAE   4.3185 RMSE  11.0589 MAPE   8.54%
+Round  53/100 |   23.9s (train  21.5s, eval  2.4s) | local MAE   4.3183 RMSE  11.0595 MAPE   8.55%
+Round  54/100 |   23.1s (train  21.2s, eval  1.8s) | local MAE   4.3176 RMSE  11.0597 MAPE   8.54%
+Round  55/100 |   25.3s (train  23.3s, eval  2.0s) | local MAE   4.3174 RMSE  11.0581 MAPE   8.55%
+Round  56/100 |   20.5s (train  18.5s, eval  2.0s) | local MAE   4.3188 RMSE  11.0610 MAPE   8.55%
+Round  57/100 |   25.5s (train  23.5s, eval  2.0s) | local MAE   4.3192 RMSE  11.0610 MAPE   8.55%
+Round  58/100 |   25.1s (train  23.1s, eval  2.0s) | local MAE   4.3183 RMSE  11.0590 MAPE   8.54%
+Round  59/100 |   24.6s (train  22.7s, eval  1.9s) | local MAE   4.3187 RMSE  11.0630 MAPE   8.55%
+Round  60/100 |   23.6s (train  21.6s, eval  2.0s) | local MAE   4.3175 RMSE  11.0577 MAPE   8.54%
+Round  61/100 |   24.9s (train  23.0s, eval  1.9s) | local MAE   4.3174 RMSE  11.0575 MAPE   8.54%
+Round  62/100 |   25.3s (train  23.3s, eval  2.0s) | local MAE   4.3169 RMSE  11.0574 MAPE   8.55%
+Round  63/100 |   25.2s (train  23.2s, eval  2.0s) | local MAE   4.3167 RMSE  11.0576 MAPE   8.55%
+Round  64/100 |   23.5s (train  21.2s, eval  2.3s) | local MAE   4.3175 RMSE  11.0595 MAPE   8.55%
+Round  65/100 |   24.9s (train  22.9s, eval  2.0s) | local MAE   4.3169 RMSE  11.0583 MAPE   8.55%
+Round  66/100 |   20.9s (train  18.9s, eval  1.9s) | local MAE   4.3181 RMSE  11.0601 MAPE   8.55%
+Round  67/100 |   23.9s (train  21.9s, eval  2.0s) | local MAE   4.3195 RMSE  11.0624 MAPE   8.55%
+Round  68/100 |   25.7s (train  23.7s, eval  2.0s) | local MAE   4.3174 RMSE  11.0600 MAPE   8.55%
+Round  69/100 |   25.2s (train  23.2s, eval  2.0s) | local MAE   4.3191 RMSE  11.0645 MAPE   8.55%
+Round  70/100 |   22.2s (train  20.2s, eval  2.0s) | local MAE   4.3176 RMSE  11.0611 MAPE   8.55%
+Round  71/100 |   24.3s (train  22.3s, eval  2.0s) | local MAE   4.3165 RMSE  11.0575 MAPE   8.55%
+Round  72/100 |   21.0s (train  19.0s, eval  2.0s) | local MAE   4.3152 RMSE  11.0577 MAPE   8.55%
+Round  73/100 |   23.9s (train  21.9s, eval  2.0s) | local MAE   4.3161 RMSE  11.0566 MAPE   8.55%
+Round  74/100 |   24.4s (train  22.5s, eval  2.0s) | local MAE   4.3166 RMSE  11.0571 MAPE   8.55%
+Round  75/100 |   20.7s (train  18.7s, eval  2.0s) | local MAE   4.3166 RMSE  11.0586 MAPE   8.55%
+Round  76/100 |   25.2s (train  23.2s, eval  2.0s) | local MAE   4.3167 RMSE  11.0616 MAPE   8.55%
+Round  77/100 |   25.2s (train  23.2s, eval  2.0s) | local MAE   4.3187 RMSE  11.0651 MAPE   8.55%
+Round  78/100 |   24.6s (train  22.6s, eval  2.0s) | local MAE   4.3164 RMSE  11.0608 MAPE   8.54%
+Round  79/100 |   23.2s (train  21.2s, eval  2.0s) | local MAE   4.3171 RMSE  11.0611 MAPE   8.54%
+Round  80/100 |   25.2s (train  23.1s, eval  2.0s) | local MAE   4.3159 RMSE  11.0587 MAPE   8.54%
+Round  81/100 |   25.5s (train  23.5s, eval  2.0s) | local MAE   4.3170 RMSE  11.0599 MAPE   8.54%
+Round  82/100 |   18.6s (train  16.8s, eval  1.8s) | local MAE   4.3167 RMSE  11.0630 MAPE   8.54%
+Round  83/100 |   21.3s (train  19.4s, eval  1.9s) | local MAE   4.3183 RMSE  11.0636 MAPE   8.54%
+Round  84/100 |   25.6s (train  23.6s, eval  2.0s) | local MAE   4.3171 RMSE  11.0604 MAPE   8.54%
+Round  85/100 |   20.2s (train  18.3s, eval  1.9s) | local MAE   4.3171 RMSE  11.0631 MAPE   8.55%
+Round  86/100 |   24.3s (train  22.3s, eval  2.0s) | local MAE   4.3177 RMSE  11.0619 MAPE   8.55%
+Round  87/100 |   21.2s (train  19.3s, eval  1.9s) | local MAE   4.3192 RMSE  11.0647 MAPE   8.55%
+Round  88/100 |   22.8s (train  20.9s, eval  1.9s) | local MAE   4.3172 RMSE  11.0613 MAPE   8.55%
+Round  89/100 |   24.1s (train  22.1s, eval  2.0s) | local MAE   4.3153 RMSE  11.0582 MAPE   8.54%
+Round  90/100 |   25.5s (train  23.5s, eval  2.0s) | local MAE   4.3166 RMSE  11.0590 MAPE   8.54%
+Round  91/100 |   24.6s (train  22.6s, eval  2.0s) | local MAE   4.3163 RMSE  11.0598 MAPE   8.54%
+Round  92/100 |   24.5s (train  22.1s, eval  2.3s) | local MAE   4.3179 RMSE  11.0633 MAPE   8.55%
+Round  93/100 |   24.9s (train  22.9s, eval  1.9s) | local MAE   4.3173 RMSE  11.0626 MAPE   8.54%
+Round  94/100 |   24.5s (train  22.4s, eval  2.0s) | local MAE   4.3175 RMSE  11.0622 MAPE   8.54%
+Round  95/100 |   25.3s (train  23.3s, eval  2.0s) | local MAE   4.3157 RMSE  11.0604 MAPE   8.54%
+Round  96/100 |   25.5s (train  23.5s, eval  2.0s) | local MAE   4.3167 RMSE  11.0586 MAPE   8.55%
+Round  97/100 |   24.7s (train  22.7s, eval  1.9s) | local MAE   4.3148 RMSE  11.0555 MAPE   8.54%
+Round  98/100 |   23.8s (train  21.8s, eval  2.0s) | local MAE   4.3141 RMSE  11.0563 MAPE   8.54%
+Round  99/100 |   22.1s (train  20.2s, eval  1.9s) | local MAE   4.3167 RMSE  11.0605 MAPE   8.54%
+Round 100/100 |   25.2s (train  23.1s, eval  2.1s) | local MAE   4.3154 RMSE  11.0583 MAPE   8.54%
+
+=== Training Complete ===
+Best validation MAE: 4.3043 (round 14)
+
+=== Final Test Evaluation ===
+[local]  Test MAE: 4.5072 +/- 0.5486, RMSE: 11.6580, MAPE: 9.40%
+Per-horizon LOCAL test metrics (avg across clients):
+  horizon |       MAE      RMSE    MAPE%
+        1 |    2.5743    6.4026     5.83
+        2 |    3.1266    8.0747     6.95
+        3 |    3.5426    9.2323     7.76
+        4 |    3.9088   10.1911     8.42
+        5 |    4.2441   11.0018     9.00
+        6 |    4.5520   11.6940     9.53
+        7 |    4.8119   12.2614     9.98
+        8 |    5.0507   12.7720    10.39
+        9 |    5.2619   13.2116    10.73
+       10 |    5.4646   13.6231    11.06
+       11 |    5.6703   14.0217    11.39
+       12 |    5.8785   14.4060    11.73
+
+=== Communication Cost ===
+Total client model size: 4.27 MB
+Total rounds: 100
+Total data communicated: 851.25 MB
+[artifacts] wrote fedgtfp-metr-la-seed42 (+ rebuilt combined)
+[cleanup] after seed 1: torch reserved 0 MB
+
+============================================================
+RUN 2/5  strategy=geographic_kmeans  seed=123
+============================================================
+[FederatedGTFP] Using GPU: NVIDIA GeForce RTX 3090 (23.6 GB)
+[FederatedGTFP] CUDA version: 12.1
+[load_data] geographic + local eval: skipping global loaders; per-client loaders only.
+Using GEOGRAPHIC data split (strategy=geographic_kmeans)
+[GeographicPartitioner.load_metadata] dataset=METR-LA N=207 coord_kind=latlng min/client=20
+[partition_kmeans] sizes: [22, 20, 21, 21, 21, 21, 20, 20, 21, 20]
+[_load_npz_single_feature] STID channels ON -> x is (B,N,3,T): [signal, time-of-day, day-of-week]
+[build_disjoint_client_loaders] client 0: 22 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 1: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 2: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 3: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 4: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 5: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 6: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 7: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 8: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 9: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_client_chebyshev_polynomials] built K=3 polynomials for 10 clients
+[compute_cross_client_edges] 471 cross-client edges; boundary sensors per client: {0: 16, 1: 20, 2: 21, 3: 18, 4: 19, 5: 21, 6: 16, 7: 12, 8: 18, 9: 18}
+
+Geographic client distribution:
+  Client 0: 22 sensors, 19347 train samples
+  Client 1: 20 sensors, 19347 train samples
+  Client 2: 21 sensors, 19347 train samples
+  Client 3: 21 sensors, 19347 train samples
+  Client 4: 21 sensors, 19347 train samples
+  Client 5: 21 sensors, 19347 train samples
+  Client 6: 20 sensors, 19347 train samples
+  Client 7: 20 sensors, 19347 train samples
+  Client 8: 21 sensors, 19347 train samples
+  Client 9: 20 sensors, 19347 train samples
+  Cross-client edges: 471
+  Heterogeneity ratio: 1.10x
+  [artifacts] boundary topology -> /opt/data/private/projects/paper2/fedgtfp/fedgtfp_results/boundary/fedgtfp-metr-la-geographic_kmeans-c10-STIDBB.json
+
+Optimization settings:
+  FedProx mu: 0.0
+  Graph regularization: False (schedule=ramp)
+  Local epochs: 1
+  Server momentum (FedAvgM): 0
+  Dropout: 0.1
+  Adaptive graph: True (emb_dim=16)
+  Loss: huber
+  Warmup rounds: 0
+  Personalization epochs: n/a (geographic)
+  Evaluation mode: local
+[create_client_models] stid: built 10 client models, total 4.27 MB
+[stid] global model params: 117,868, 0.45 MB
+Round   1/100 |   24.0s (train  21.7s, eval  2.3s) | local MAE   4.5253 RMSE  11.1420 MAPE   9.32%   <- best
+Round   2/100 |   24.7s (train  22.7s, eval  2.0s) | local MAE   4.4381 RMSE  11.0179 MAPE   9.12%   <- best
+Round   3/100 |   24.5s (train  22.6s, eval  1.9s) | local MAE   4.3935 RMSE  10.9700 MAPE   9.03%   <- best
+Round   4/100 |   21.6s (train  19.6s, eval  2.0s) | local MAE   4.4015 RMSE  10.9979 MAPE   8.98%
+Round   5/100 |   24.3s (train  22.3s, eval  2.0s) | local MAE   4.3733 RMSE  10.9982 MAPE   8.94%   <- best
+Round   6/100 |   18.7s (train  16.9s, eval  1.8s) | local MAE   4.3364 RMSE  10.9664 MAPE   8.81%   <- best
+Round   7/100 |   22.9s (train  20.8s, eval  2.0s) | local MAE   4.4404 RMSE  11.1202 MAPE   8.80%
+Round   8/100 |   25.5s (train  23.5s, eval  2.0s) | local MAE   4.3102 RMSE  10.9666 MAPE   8.78%   <- best
+Round   9/100 |   24.9s (train  22.5s, eval  2.3s) | local MAE   4.3288 RMSE  10.9260 MAPE   8.69%
+Round  10/100 |   24.1s (train  22.2s, eval  1.9s) | local MAE   4.3729 RMSE  11.0695 MAPE   8.77%
+Round  11/100 |   22.9s (train  20.8s, eval  2.0s) | local MAE   4.3582 RMSE  11.0200 MAPE   8.77%
+Round  12/100 |   25.0s (train  23.0s, eval  1.9s) | local MAE   4.4048 RMSE  11.1277 MAPE   8.74%
+  [plateau] no improvement for 5 rounds: LR 1.00e-03 -> 5.00e-04
+Round  13/100 |   25.4s (train  23.4s, eval  1.9s) | local MAE   4.3867 RMSE  11.0872 MAPE   8.69%
+Round  14/100 |   21.5s (train  19.5s, eval  2.0s) | local MAE   4.3989 RMSE  11.1692 MAPE   8.64%
+Round  15/100 |   24.8s (train  22.8s, eval  2.0s) | local MAE   4.3584 RMSE  11.1101 MAPE   8.60%
+Round  16/100 |   21.8s (train  19.8s, eval  2.0s) | local MAE   4.3756 RMSE  11.1292 MAPE   8.61%
+Round  17/100 |   25.1s (train  23.2s, eval  2.0s) | local MAE   4.3796 RMSE  11.1560 MAPE   8.63%
+  [plateau] no improvement for 5 rounds: LR 5.00e-04 -> 2.50e-04
+Round  18/100 |   24.1s (train  21.8s, eval  2.3s) | local MAE   4.3472 RMSE  11.0860 MAPE   8.61%
+Round  19/100 |   24.4s (train  22.4s, eval  2.0s) | local MAE   4.3750 RMSE  11.1395 MAPE   8.55%
+Round  20/100 |   23.4s (train  21.5s, eval  1.9s) | local MAE   4.3685 RMSE  11.1392 MAPE   8.55%
+Round  21/100 |   25.1s (train  22.8s, eval  2.3s) | local MAE   4.3812 RMSE  11.1484 MAPE   8.55%
+Round  22/100 |   22.7s (train  20.7s, eval  2.0s) | local MAE   4.3659 RMSE  11.1400 MAPE   8.55%
+  [plateau] no improvement for 5 rounds: LR 2.50e-04 -> 1.25e-04
+Round  23/100 |   24.6s (train  22.2s, eval  2.3s) | local MAE   4.3634 RMSE  11.1384 MAPE   8.53%
+Round  24/100 |   24.5s (train  22.5s, eval  2.0s) | local MAE   4.3732 RMSE  11.1563 MAPE   8.55%
+Round  25/100 |   24.2s (train  22.2s, eval  2.0s) | local MAE   4.3667 RMSE  11.1584 MAPE   8.55%
+Round  26/100 |   21.3s (train  19.4s, eval  1.8s) | local MAE   4.3598 RMSE  11.1341 MAPE   8.56%
+Round  27/100 |   22.2s (train  19.8s, eval  2.3s) | local MAE   4.3685 RMSE  11.1627 MAPE   8.54%
+  [plateau] no improvement for 5 rounds: LR 1.25e-04 -> 6.25e-05
+Round  28/100 |   24.5s (train  22.5s, eval  2.0s) | local MAE   4.3749 RMSE  11.1731 MAPE   8.54%
+Round  29/100 |   23.8s (train  21.7s, eval  2.0s) | local MAE   4.3614 RMSE  11.1499 MAPE   8.55%
+Round  30/100 |   22.6s (train  20.8s, eval  1.8s) | local MAE   4.3688 RMSE  11.1669 MAPE   8.54%
+Round  31/100 |   22.1s (train  20.1s, eval  2.0s) | local MAE   4.3658 RMSE  11.1562 MAPE   8.54%
+Round  32/100 |   23.8s (train  21.9s, eval  1.9s) | local MAE   4.3716 RMSE  11.1742 MAPE   8.55%
+  [plateau] no improvement for 5 rounds: LR 6.25e-05 -> 3.13e-05
+Round  33/100 |   25.5s (train  23.5s, eval  2.0s) | local MAE   4.3719 RMSE  11.1704 MAPE   8.55%
+Round  34/100 |   24.4s (train  22.4s, eval  1.9s) | local MAE   4.3644 RMSE  11.1487 MAPE   8.55%
+Round  35/100 |   25.4s (train  23.4s, eval  2.0s) | local MAE   4.3738 RMSE  11.1712 MAPE   8.54%
+Round  36/100 |   21.0s (train  19.0s, eval  2.0s) | local MAE   4.3702 RMSE  11.1636 MAPE   8.56%
+Round  37/100 |   23.6s (train  21.6s, eval  2.0s) | local MAE   4.3712 RMSE  11.1665 MAPE   8.55%
+  [plateau] no improvement for 5 rounds: LR 3.13e-05 -> 1.56e-05
+Round  38/100 |   24.2s (train  22.2s, eval  2.0s) | local MAE   4.3734 RMSE  11.1685 MAPE   8.54%
+Round  39/100 |   23.5s (train  21.4s, eval  2.0s) | local MAE   4.3697 RMSE  11.1613 MAPE   8.56%
+Round  40/100 |   24.5s (train  22.4s, eval  2.0s) | local MAE   4.3730 RMSE  11.1690 MAPE   8.56%
+Round  41/100 |   24.9s (train  22.8s, eval  2.0s) | local MAE   4.3736 RMSE  11.1681 MAPE   8.56%
+Round  42/100 |   24.8s (train  22.5s, eval  2.3s) | local MAE   4.3699 RMSE  11.1649 MAPE   8.56%
+  [plateau] no improvement for 5 rounds: LR 1.56e-05 -> 1.00e-05
+Round  43/100 |   25.3s (train  23.0s, eval  2.3s) | local MAE   4.3683 RMSE  11.1597 MAPE   8.56%
+Round  44/100 |   25.9s (train  23.9s, eval  1.9s) | local MAE   4.3711 RMSE  11.1612 MAPE   8.57%
+Round  45/100 |   25.0s (train  23.0s, eval  2.0s) | local MAE   4.3705 RMSE  11.1607 MAPE   8.56%
+Round  46/100 |   24.7s (train  22.6s, eval  2.0s) | local MAE   4.3709 RMSE  11.1599 MAPE   8.56%
+Round  47/100 |   25.1s (train  23.1s, eval  2.0s) | local MAE   4.3732 RMSE  11.1644 MAPE   8.57%
+Round  48/100 |   23.4s (train  21.4s, eval  2.0s) | local MAE   4.3707 RMSE  11.1606 MAPE   8.57%
+Round  49/100 |   22.7s (train  20.7s, eval  2.0s) | local MAE   4.3727 RMSE  11.1656 MAPE   8.56%
+Round  50/100 |   24.0s (train  21.7s, eval  2.3s) | local MAE   4.3706 RMSE  11.1612 MAPE   8.56%
+Round  51/100 |   24.2s (train  22.2s, eval  1.9s) | local MAE   4.3722 RMSE  11.1652 MAPE   8.57%
+Round  52/100 |   25.4s (train  23.3s, eval  2.0s) | local MAE   4.3704 RMSE  11.1595 MAPE   8.57%
+Round  53/100 |   24.1s (train  22.2s, eval  1.9s) | local MAE   4.3691 RMSE  11.1595 MAPE   8.56%
+Round  54/100 |   24.5s (train  22.5s, eval  2.0s) | local MAE   4.3707 RMSE  11.1614 MAPE   8.57%
+Round  55/100 |   25.3s (train  23.3s, eval  2.0s) | local MAE   4.3720 RMSE  11.1640 MAPE   8.57%
+Round  56/100 |   22.2s (train  20.4s, eval  1.8s) | local MAE   4.3698 RMSE  11.1591 MAPE   8.56%
+Round  57/100 |   25.6s (train  23.6s, eval  1.9s) | local MAE   4.3704 RMSE  11.1611 MAPE   8.56%
+Round  58/100 |   25.0s (train  23.0s, eval  2.0s) | local MAE   4.3698 RMSE  11.1588 MAPE   8.56%
+Round  59/100 |   23.6s (train  21.6s, eval  2.0s) | local MAE   4.3719 RMSE  11.1660 MAPE   8.56%
+Round  60/100 |   23.7s (train  21.8s, eval  1.9s) | local MAE   4.3716 RMSE  11.1625 MAPE   8.56%
+Round  61/100 |   25.0s (train  23.0s, eval  2.0s) | local MAE   4.3720 RMSE  11.1650 MAPE   8.56%
+Round  62/100 |   25.0s (train  23.0s, eval  2.0s) | local MAE   4.3691 RMSE  11.1592 MAPE   8.56%
+Round  63/100 |   24.3s (train  22.4s, eval  1.9s) | local MAE   4.3715 RMSE  11.1640 MAPE   8.56%
+Round  64/100 |   23.0s (train  21.0s, eval  2.0s) | local MAE   4.3734 RMSE  11.1680 MAPE   8.56%
+Round  65/100 |   25.6s (train  23.6s, eval  2.0s) | local MAE   4.3713 RMSE  11.1659 MAPE   8.56%
+Round  66/100 |   24.4s (train  22.5s, eval  2.0s) | local MAE   4.3702 RMSE  11.1618 MAPE   8.56%
+Round  67/100 |   25.1s (train  23.1s, eval  2.0s) | local MAE   4.3693 RMSE  11.1622 MAPE   8.56%
+Round  68/100 |   23.8s (train  21.8s, eval  2.0s) | local MAE   4.3708 RMSE  11.1630 MAPE   8.56%
+Round  69/100 |   24.3s (train  22.3s, eval  1.9s) | local MAE   4.3734 RMSE  11.1704 MAPE   8.56%
+Round  70/100 |   25.5s (train  23.5s, eval  2.0s) | local MAE   4.3694 RMSE  11.1630 MAPE   8.56%
+Round  71/100 |   25.8s (train  23.8s, eval  2.0s) | local MAE   4.3695 RMSE  11.1611 MAPE   8.56%
+Round  72/100 |   24.7s (train  22.7s, eval  2.0s) | local MAE   4.3734 RMSE  11.1701 MAPE   8.56%
+Round  73/100 |   19.9s (train  18.0s, eval  1.9s) | local MAE   4.3680 RMSE  11.1587 MAPE   8.56%
+Round  74/100 |   25.1s (train  23.1s, eval  1.9s) | local MAE   4.3694 RMSE  11.1615 MAPE   8.56%
+Round  75/100 |   25.1s (train  23.1s, eval  2.0s) | local MAE   4.3705 RMSE  11.1635 MAPE   8.56%
+Round  76/100 |   24.7s (train  22.7s, eval  2.0s) | local MAE   4.3708 RMSE  11.1643 MAPE   8.56%
+Round  77/100 |   26.2s (train  24.3s, eval  1.9s) | local MAE   4.3688 RMSE  11.1615 MAPE   8.56%
+Round  78/100 |   23.5s (train  21.1s, eval  2.3s) | local MAE   4.3681 RMSE  11.1608 MAPE   8.56%
+Round  79/100 |   24.0s (train  22.0s, eval  2.0s) | local MAE   4.3704 RMSE  11.1653 MAPE   8.56%
+Round  80/100 |   23.2s (train  20.9s, eval  2.3s) | local MAE   4.3699 RMSE  11.1644 MAPE   8.55%
+Round  81/100 |   24.6s (train  22.7s, eval  1.9s) | local MAE   4.3717 RMSE  11.1699 MAPE   8.56%
+Round  82/100 |   24.6s (train  22.6s, eval  2.0s) | local MAE   4.3691 RMSE  11.1624 MAPE   8.56%
+Round  83/100 |   25.2s (train  23.2s, eval  2.0s) | local MAE   4.3699 RMSE  11.1647 MAPE   8.56%
+Round  84/100 |   24.7s (train  22.7s, eval  2.0s) | local MAE   4.3710 RMSE  11.1661 MAPE   8.56%
+Round  85/100 |   25.6s (train  23.3s, eval  2.3s) | local MAE   4.3725 RMSE  11.1690 MAPE   8.55%
+Round  86/100 |   25.4s (train  23.4s, eval  1.9s) | local MAE   4.3742 RMSE  11.1717 MAPE   8.55%
+Round  87/100 |   24.6s (train  22.7s, eval  1.9s) | local MAE   4.3758 RMSE  11.1755 MAPE   8.56%
+Round  88/100 |   24.8s (train  22.8s, eval  2.0s) | local MAE   4.3714 RMSE  11.1689 MAPE   8.56%
+Round  89/100 |   25.1s (train  23.1s, eval  2.0s) | local MAE   4.3695 RMSE  11.1636 MAPE   8.56%
+Round  90/100 |   24.9s (train  22.9s, eval  1.9s) | local MAE   4.3687 RMSE  11.1620 MAPE   8.56%
+Round  91/100 |   25.1s (train  23.1s, eval  2.0s) | local MAE   4.3727 RMSE  11.1702 MAPE   8.55%
+Round  92/100 |   22.3s (train  20.4s, eval  1.9s) | local MAE   4.3722 RMSE  11.1701 MAPE   8.56%
+Round  93/100 |   25.2s (train  23.2s, eval  2.0s) | local MAE   4.3710 RMSE  11.1680 MAPE   8.56%
+Round  94/100 |   24.7s (train  22.8s, eval  2.0s) | local MAE   4.3701 RMSE  11.1682 MAPE   8.56%
+Round  95/100 |   24.0s (train  22.0s, eval  2.0s) | local MAE   4.3719 RMSE  11.1702 MAPE   8.56%
+Round  96/100 |   21.9s (train  19.9s, eval  1.9s) | local MAE   4.3698 RMSE  11.1684 MAPE   8.56%
+Round  97/100 |   24.7s (train  22.8s, eval  1.9s) | local MAE   4.3725 RMSE  11.1724 MAPE   8.56%
+Round  98/100 |   25.3s (train  23.3s, eval  2.0s) | local MAE   4.3733 RMSE  11.1742 MAPE   8.56%
+Round  99/100 |   24.4s (train  22.5s, eval  1.9s) | local MAE   4.3729 RMSE  11.1714 MAPE   8.55%
+Round 100/100 |   24.6s (train  22.6s, eval  2.0s) | local MAE   4.3691 RMSE  11.1659 MAPE   8.55%
+
+=== Training Complete ===
+Best validation MAE: 4.3102 (round 8)
+
+=== Final Test Evaluation ===
+[local]  Test MAE: 4.5195 +/- 0.5546, RMSE: 11.6729, MAPE: 9.54%
+Per-horizon LOCAL test metrics (avg across clients):
+  horizon |       MAE      RMSE    MAPE%
+        1 |    2.5636    6.4379     5.87
+        2 |    3.1111    8.0964     7.00
+        3 |    3.5191    9.2023     7.81
+        4 |    3.8868   10.1473     8.49
+        5 |    4.2322   10.9795     9.10
+        6 |    4.5495   11.6903     9.65
+        7 |    4.8244   12.2751    10.13
+        8 |    5.0744   12.7910    10.57
+        9 |    5.2987   13.2471    10.94
+       10 |    5.5103   13.6623    11.29
+       11 |    5.7228   14.0630    11.64
+       12 |    5.9414   14.4542    12.01
+
+=== Communication Cost ===
+Total client model size: 4.27 MB
+Total rounds: 100
+Total data communicated: 851.25 MB
+[artifacts] wrote fedgtfp-metr-la-seed123 (+ rebuilt combined)
+[cleanup] after seed 2: torch reserved 0 MB
+
+============================================================
+RUN 3/5  strategy=geographic_kmeans  seed=456
+============================================================
+[FederatedGTFP] Using GPU: NVIDIA GeForce RTX 3090 (23.6 GB)
+[FederatedGTFP] CUDA version: 12.1
+[load_data] geographic + local eval: skipping global loaders; per-client loaders only.
+Using GEOGRAPHIC data split (strategy=geographic_kmeans)
+[GeographicPartitioner.load_metadata] dataset=METR-LA N=207 coord_kind=latlng min/client=20
+[partition_kmeans] sizes: [22, 20, 21, 21, 21, 21, 20, 20, 21, 20]
+[_load_npz_single_feature] STID channels ON -> x is (B,N,3,T): [signal, time-of-day, day-of-week]
+[build_disjoint_client_loaders] client 0: 22 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 1: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 2: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 3: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 4: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 5: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 6: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 7: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 8: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 9: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_client_chebyshev_polynomials] built K=3 polynomials for 10 clients
+[compute_cross_client_edges] 471 cross-client edges; boundary sensors per client: {0: 16, 1: 20, 2: 21, 3: 18, 4: 19, 5: 21, 6: 16, 7: 12, 8: 18, 9: 18}
+
+Geographic client distribution:
+  Client 0: 22 sensors, 19347 train samples
+  Client 1: 20 sensors, 19347 train samples
+  Client 2: 21 sensors, 19347 train samples
+  Client 3: 21 sensors, 19347 train samples
+  Client 4: 21 sensors, 19347 train samples
+  Client 5: 21 sensors, 19347 train samples
+  Client 6: 20 sensors, 19347 train samples
+  Client 7: 20 sensors, 19347 train samples
+  Client 8: 21 sensors, 19347 train samples
+  Client 9: 20 sensors, 19347 train samples
+  Cross-client edges: 471
+  Heterogeneity ratio: 1.10x
+  [artifacts] boundary topology -> /opt/data/private/projects/paper2/fedgtfp/fedgtfp_results/boundary/fedgtfp-metr-la-geographic_kmeans-c10-STIDBB.json
+
+Optimization settings:
+  FedProx mu: 0.0
+  Graph regularization: False (schedule=ramp)
+  Local epochs: 1
+  Server momentum (FedAvgM): 0
+  Dropout: 0.1
+  Adaptive graph: True (emb_dim=16)
+  Loss: huber
+  Warmup rounds: 0
+  Personalization epochs: n/a (geographic)
+  Evaluation mode: local
+[create_client_models] stid: built 10 client models, total 4.27 MB
+[stid] global model params: 117,868, 0.45 MB
+Round   1/100 |   23.8s (train  21.8s, eval  2.0s) | local MAE   4.5320 RMSE  11.1583 MAPE   9.34%   <- best
+Round   2/100 |   21.7s (train  19.7s, eval  2.0s) | local MAE   4.4363 RMSE  11.0229 MAPE   9.15%   <- best
+Round   3/100 |   24.7s (train  22.4s, eval  2.3s) | local MAE   4.3934 RMSE  10.9792 MAPE   9.03%   <- best
+Round   4/100 |   25.2s (train  23.2s, eval  2.0s) | local MAE   4.4141 RMSE  10.9970 MAPE   8.97%
+Round   5/100 |   24.3s (train  22.4s, eval  1.9s) | local MAE   4.3489 RMSE  10.9947 MAPE   8.88%   <- best
+Round   6/100 |   23.6s (train  21.8s, eval  1.8s) | local MAE   4.3766 RMSE  11.0002 MAPE   8.86%
+Round   7/100 |   23.8s (train  21.8s, eval  2.0s) | local MAE   4.3576 RMSE  11.0151 MAPE   8.83%
+Round   8/100 |   24.1s (train  22.3s, eval  1.8s) | local MAE   4.3435 RMSE  10.9678 MAPE   8.79%   <- best
+Round   9/100 |   24.7s (train  22.8s, eval  1.9s) | local MAE   4.3261 RMSE  10.9555 MAPE   8.74%   <- best
+Round  10/100 |   21.4s (train  19.4s, eval  2.0s) | local MAE   4.3623 RMSE  11.0149 MAPE   8.71%
+Round  11/100 |   23.0s (train  21.0s, eval  2.0s) | local MAE   4.3109 RMSE  10.9587 MAPE   8.71%   <- best
+Round  12/100 |   24.7s (train  22.7s, eval  1.9s) | local MAE   4.3398 RMSE  11.0090 MAPE   8.72%
+Round  13/100 |   25.3s (train  23.3s, eval  2.0s) | local MAE   4.3608 RMSE  11.0356 MAPE   8.65%
+Round  14/100 |   21.1s (train  19.3s, eval  1.8s) | local MAE   4.3757 RMSE  11.0657 MAPE   8.68%
+Round  15/100 |   23.4s (train  21.4s, eval  2.0s) | local MAE   4.3413 RMSE  11.0422 MAPE   8.61%
+  [plateau] no improvement for 5 rounds: LR 1.00e-03 -> 5.00e-04
+Round  16/100 |   25.2s (train  23.2s, eval  2.0s) | local MAE   4.3301 RMSE  11.0181 MAPE   8.61%
+Round  17/100 |   24.7s (train  22.7s, eval  1.9s) | local MAE   4.3325 RMSE  11.0597 MAPE   8.62%
+Round  18/100 |   24.3s (train  22.3s, eval  2.0s) | local MAE   4.3562 RMSE  11.1008 MAPE   8.60%
+Round  19/100 |   24.1s (train  22.0s, eval  2.0s) | local MAE   4.3445 RMSE  11.0918 MAPE   8.56%
+Round  20/100 |   23.0s (train  20.7s, eval  2.3s) | local MAE   4.3474 RMSE  11.1213 MAPE   8.59%
+  [plateau] no improvement for 5 rounds: LR 5.00e-04 -> 2.50e-04
+Round  21/100 |   24.7s (train  22.8s, eval  1.9s) | local MAE   4.3606 RMSE  11.1135 MAPE   8.54%
+Round  22/100 |   23.3s (train  21.3s, eval  2.0s) | local MAE   4.3586 RMSE  11.1533 MAPE   8.55%
+Round  23/100 |   22.3s (train  20.3s, eval  2.0s) | local MAE   4.3368 RMSE  11.0994 MAPE   8.53%
+Round  24/100 |   23.1s (train  21.1s, eval  2.0s) | local MAE   4.3582 RMSE  11.1430 MAPE   8.54%
+Round  25/100 |   22.8s (train  20.8s, eval  2.0s) | local MAE   4.3501 RMSE  11.1311 MAPE   8.54%
+  [plateau] no improvement for 5 rounds: LR 2.50e-04 -> 1.25e-04
+Round  26/100 |   24.7s (train  22.7s, eval  2.0s) | local MAE   4.3504 RMSE  11.1383 MAPE   8.54%
+Round  27/100 |   24.9s (train  22.9s, eval  2.0s) | local MAE   4.3556 RMSE  11.1503 MAPE   8.50%
+Round  28/100 |   24.7s (train  22.7s, eval  2.0s) | local MAE   4.3460 RMSE  11.1345 MAPE   8.52%
+Round  29/100 |   25.5s (train  23.5s, eval  1.9s) | local MAE   4.3347 RMSE  11.1079 MAPE   8.50%
+Round  30/100 |   21.6s (train  19.6s, eval  2.0s) | local MAE   4.3579 RMSE  11.1589 MAPE   8.53%
+  [plateau] no improvement for 5 rounds: LR 1.25e-04 -> 6.25e-05
+Round  31/100 |   24.0s (train  22.0s, eval  2.0s) | local MAE   4.3446 RMSE  11.1445 MAPE   8.49%
+Round  32/100 |   25.1s (train  23.1s, eval  2.0s) | local MAE   4.3451 RMSE  11.1397 MAPE   8.50%
+Round  33/100 |   25.8s (train  23.8s, eval  2.0s) | local MAE   4.3303 RMSE  11.1071 MAPE   8.51%
+Round  34/100 |   24.8s (train  22.7s, eval  2.0s) | local MAE   4.3388 RMSE  11.1215 MAPE   8.49%
+Round  35/100 |   22.7s (train  20.9s, eval  1.8s) | local MAE   4.3472 RMSE  11.1484 MAPE   8.51%
+  [plateau] no improvement for 5 rounds: LR 6.25e-05 -> 3.13e-05
+Round  36/100 |   24.7s (train  22.8s, eval  1.9s) | local MAE   4.3468 RMSE  11.1471 MAPE   8.53%
+Round  37/100 |   24.9s (train  23.0s, eval  2.0s) | local MAE   4.3464 RMSE  11.1449 MAPE   8.53%
+Round  38/100 |   24.1s (train  22.1s, eval  2.0s) | local MAE   4.3523 RMSE  11.1522 MAPE   8.51%
+Round  39/100 |   22.6s (train  20.8s, eval  1.8s) | local MAE   4.3453 RMSE  11.1403 MAPE   8.52%
+Round  40/100 |   20.2s (train  18.2s, eval  2.0s) | local MAE   4.3488 RMSE  11.1487 MAPE   8.53%
+  [plateau] no improvement for 5 rounds: LR 3.13e-05 -> 1.56e-05
+Round  41/100 |   24.4s (train  22.1s, eval  2.3s) | local MAE   4.3472 RMSE  11.1456 MAPE   8.51%
+Round  42/100 |   25.5s (train  23.2s, eval  2.3s) | local MAE   4.3524 RMSE  11.1551 MAPE   8.53%
+Round  43/100 |   25.0s (train  23.0s, eval  2.0s) | local MAE   4.3454 RMSE  11.1408 MAPE   8.53%
+Round  44/100 |   23.2s (train  21.4s, eval  1.8s) | local MAE   4.3465 RMSE  11.1440 MAPE   8.53%
+Round  45/100 |   24.9s (train  22.9s, eval  2.0s) | local MAE   4.3478 RMSE  11.1461 MAPE   8.54%
+  [plateau] no improvement for 5 rounds: LR 1.56e-05 -> 1.00e-05
+Round  46/100 |   25.8s (train  23.9s, eval  1.9s) | local MAE   4.3471 RMSE  11.1417 MAPE   8.53%
+Round  47/100 |   22.7s (train  20.7s, eval  2.0s) | local MAE   4.3474 RMSE  11.1418 MAPE   8.54%
+Round  48/100 |   24.4s (train  22.4s, eval  2.0s) | local MAE   4.3470 RMSE  11.1413 MAPE   8.54%
+Round  49/100 |   24.8s (train  22.5s, eval  2.3s) | local MAE   4.3449 RMSE  11.1354 MAPE   8.54%
+Round  50/100 |   25.6s (train  23.2s, eval  2.3s) | local MAE   4.3465 RMSE  11.1403 MAPE   8.54%
+Round  51/100 |   22.9s (train  20.9s, eval  2.0s) | local MAE   4.3478 RMSE  11.1427 MAPE   8.54%
+Round  52/100 |   23.4s (train  21.1s, eval  2.3s) | local MAE   4.3465 RMSE  11.1416 MAPE   8.54%
+Round  53/100 |   25.0s (train  23.1s, eval  1.9s) | local MAE   4.3456 RMSE  11.1427 MAPE   8.54%
+Round  54/100 |   22.9s (train  20.9s, eval  2.0s) | local MAE   4.3476 RMSE  11.1448 MAPE   8.54%
+Round  55/100 |   24.0s (train  22.0s, eval  2.0s) | local MAE   4.3476 RMSE  11.1440 MAPE   8.54%
+Round  56/100 |   24.9s (train  23.0s, eval  1.8s) | local MAE   4.3474 RMSE  11.1439 MAPE   8.54%
+Round  57/100 |   25.4s (train  23.4s, eval  2.0s) | local MAE   4.3474 RMSE  11.1438 MAPE   8.54%
+Round  58/100 |   22.4s (train  20.5s, eval  1.8s) | local MAE   4.3441 RMSE  11.1359 MAPE   8.53%
+Round  59/100 |   23.7s (train  21.4s, eval  2.3s) | local MAE   4.3474 RMSE  11.1428 MAPE   8.54%
+Round  60/100 |   24.6s (train  22.5s, eval  2.0s) | local MAE   4.3467 RMSE  11.1414 MAPE   8.54%
+Round  61/100 |   23.2s (train  21.3s, eval  1.9s) | local MAE   4.3474 RMSE  11.1444 MAPE   8.54%
+Round  62/100 |   20.3s (train  18.5s, eval  1.8s) | local MAE   4.3488 RMSE  11.1454 MAPE   8.54%
+Round  63/100 |   25.4s (train  23.4s, eval  2.0s) | local MAE   4.3454 RMSE  11.1394 MAPE   8.54%
+Round  64/100 |   26.0s (train  24.0s, eval  2.0s) | local MAE   4.3448 RMSE  11.1362 MAPE   8.53%
+Round  65/100 |   25.2s (train  22.8s, eval  2.3s) | local MAE   4.3495 RMSE  11.1461 MAPE   8.53%
+Round  66/100 |   24.9s (train  22.9s, eval  2.0s) | local MAE   4.3467 RMSE  11.1445 MAPE   8.54%
+Round  67/100 |   24.9s (train  22.9s, eval  2.0s) | local MAE   4.3461 RMSE  11.1419 MAPE   8.53%
+Round  68/100 |   19.3s (train  17.4s, eval  1.8s) | local MAE   4.3494 RMSE  11.1506 MAPE   8.54%
+Round  69/100 |   21.0s (train  19.0s, eval  2.0s) | local MAE   4.3466 RMSE  11.1441 MAPE   8.54%
+Round  70/100 |   25.2s (train  23.1s, eval  2.0s) | local MAE   4.3477 RMSE  11.1451 MAPE   8.54%
+Round  71/100 |   23.2s (train  21.2s, eval  2.0s) | local MAE   4.3467 RMSE  11.1437 MAPE   8.54%
+Round  72/100 |   24.9s (train  22.9s, eval  1.9s) | local MAE   4.3474 RMSE  11.1458 MAPE   8.53%
+Round  73/100 |   25.4s (train  23.4s, eval  2.0s) | local MAE   4.3473 RMSE  11.1437 MAPE   8.53%
+Round  74/100 |   25.2s (train  23.2s, eval  2.0s) | local MAE   4.3501 RMSE  11.1503 MAPE   8.54%
+Round  75/100 |   25.4s (train  23.4s, eval  2.0s) | local MAE   4.3476 RMSE  11.1472 MAPE   8.54%
+Round  76/100 |   24.7s (train  22.7s, eval  2.0s) | local MAE   4.3473 RMSE  11.1451 MAPE   8.53%
+Round  77/100 |   24.5s (train  22.5s, eval  2.0s) | local MAE   4.3471 RMSE  11.1454 MAPE   8.54%
+Round  78/100 |   25.0s (train  22.8s, eval  2.2s) | local MAE   4.3444 RMSE  11.1399 MAPE   8.53%
+Round  79/100 |   23.9s (train  21.9s, eval  2.0s) | local MAE   4.3444 RMSE  11.1390 MAPE   8.53%
+Round  80/100 |   23.7s (train  21.7s, eval  2.0s) | local MAE   4.3473 RMSE  11.1455 MAPE   8.53%
+Round  81/100 |   22.4s (train  20.5s, eval  1.9s) | local MAE   4.3478 RMSE  11.1473 MAPE   8.53%
+Round  82/100 |   25.2s (train  23.2s, eval  2.0s) | local MAE   4.3496 RMSE  11.1508 MAPE   8.54%
+Round  83/100 |   24.5s (train  22.5s, eval  2.0s) | local MAE   4.3491 RMSE  11.1491 MAPE   8.54%
+Round  84/100 |   25.3s (train  23.4s, eval  1.9s) | local MAE   4.3475 RMSE  11.1482 MAPE   8.53%
+Round  85/100 |   24.7s (train  22.8s, eval  1.9s) | local MAE   4.3443 RMSE  11.1397 MAPE   8.53%
+Round  86/100 |   25.1s (train  23.1s, eval  2.0s) | local MAE   4.3461 RMSE  11.1433 MAPE   8.53%
+Round  87/100 |   24.3s (train  22.4s, eval  1.9s) | local MAE   4.3438 RMSE  11.1402 MAPE   8.53%
+Round  88/100 |   24.6s (train  22.5s, eval  2.0s) | local MAE   4.3478 RMSE  11.1474 MAPE   8.53%
+Round  89/100 |   25.2s (train  23.2s, eval  2.0s) | local MAE   4.3473 RMSE  11.1457 MAPE   8.54%
+Round  90/100 |   24.9s (train  22.9s, eval  2.0s) | local MAE   4.3443 RMSE  11.1419 MAPE   8.54%
+Round  91/100 |   24.8s (train  22.8s, eval  2.0s) | local MAE   4.3451 RMSE  11.1416 MAPE   8.54%
+Round  92/100 |   25.3s (train  22.9s, eval  2.3s) | local MAE   4.3455 RMSE  11.1439 MAPE   8.54%
+Round  93/100 |   23.9s (train  21.8s, eval  2.0s) | local MAE   4.3477 RMSE  11.1478 MAPE   8.53%
+Round  94/100 |   23.8s (train  21.8s, eval  2.0s) | local MAE   4.3475 RMSE  11.1468 MAPE   8.53%
+Round  95/100 |   23.9s (train  21.9s, eval  2.0s) | local MAE   4.3478 RMSE  11.1481 MAPE   8.53%
+Round  96/100 |   25.9s (train  23.9s, eval  2.0s) | local MAE   4.3485 RMSE  11.1503 MAPE   8.53%
+Round  97/100 |   24.9s (train  23.0s, eval  1.9s) | local MAE   4.3485 RMSE  11.1501 MAPE   8.53%
+Round  98/100 |   25.7s (train  23.7s, eval  2.0s) | local MAE   4.3451 RMSE  11.1424 MAPE   8.53%
+Round  99/100 |   23.4s (train  21.4s, eval  2.0s) | local MAE   4.3481 RMSE  11.1490 MAPE   8.53%
+Round 100/100 |   25.6s (train  23.6s, eval  2.0s) | local MAE   4.3482 RMSE  11.1499 MAPE   8.53%
+
+=== Training Complete ===
+Best validation MAE: 4.3109 (round 11)
+
+=== Final Test Evaluation ===
+[local]  Test MAE: 4.4930 +/- 0.5473, RMSE: 11.6385, MAPE: 9.41%
+Per-horizon LOCAL test metrics (avg across clients):
+  horizon |       MAE      RMSE    MAPE%
+        1 |    2.5465    6.3908     5.82
+        2 |    3.0976    8.0397     6.94
+        3 |    3.5072    9.1610     7.75
+        4 |    3.8777   10.1291     8.42
+        5 |    4.2163   10.9682     9.02
+        6 |    4.5202   11.6634     9.54
+        7 |    4.7948   12.2469    10.00
+        8 |    5.0456   12.7678    10.41
+        9 |    5.2628   13.2061    10.76
+       10 |    5.4685   13.6154    11.09
+       11 |    5.6825   14.0212    11.43
+       12 |    5.8960   14.4101    11.79
+
+=== Communication Cost ===
+Total client model size: 4.27 MB
+Total rounds: 100
+Total data communicated: 851.25 MB
+[artifacts] wrote fedgtfp-metr-la-seed456 (+ rebuilt combined)
+[cleanup] after seed 3: torch reserved 0 MB
+
+============================================================
+RUN 4/5  strategy=geographic_kmeans  seed=789
+============================================================
+[FederatedGTFP] Using GPU: NVIDIA GeForce RTX 3090 (23.6 GB)
+[FederatedGTFP] CUDA version: 12.1
+[load_data] geographic + local eval: skipping global loaders; per-client loaders only.
+Using GEOGRAPHIC data split (strategy=geographic_kmeans)
+[GeographicPartitioner.load_metadata] dataset=METR-LA N=207 coord_kind=latlng min/client=20
+[partition_kmeans] sizes: [22, 20, 21, 21, 21, 21, 20, 20, 21, 20]
+[_load_npz_single_feature] STID channels ON -> x is (B,N,3,T): [signal, time-of-day, day-of-week]
+[build_disjoint_client_loaders] client 0: 22 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 1: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 2: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 3: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 4: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 5: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 6: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 7: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 8: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 9: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_client_chebyshev_polynomials] built K=3 polynomials for 10 clients
+[compute_cross_client_edges] 471 cross-client edges; boundary sensors per client: {0: 16, 1: 20, 2: 21, 3: 18, 4: 19, 5: 21, 6: 16, 7: 12, 8: 18, 9: 18}
+
+Geographic client distribution:
+  Client 0: 22 sensors, 19347 train samples
+  Client 1: 20 sensors, 19347 train samples
+  Client 2: 21 sensors, 19347 train samples
+  Client 3: 21 sensors, 19347 train samples
+  Client 4: 21 sensors, 19347 train samples
+  Client 5: 21 sensors, 19347 train samples
+  Client 6: 20 sensors, 19347 train samples
+  Client 7: 20 sensors, 19347 train samples
+  Client 8: 21 sensors, 19347 train samples
+  Client 9: 20 sensors, 19347 train samples
+  Cross-client edges: 471
+  Heterogeneity ratio: 1.10x
+  [artifacts] boundary topology -> /opt/data/private/projects/paper2/fedgtfp/fedgtfp_results/boundary/fedgtfp-metr-la-geographic_kmeans-c10-STIDBB.json
+
+Optimization settings:
+  FedProx mu: 0.0
+  Graph regularization: False (schedule=ramp)
+  Local epochs: 1
+  Server momentum (FedAvgM): 0
+  Dropout: 0.1
+  Adaptive graph: True (emb_dim=16)
+  Loss: huber
+  Warmup rounds: 0
+  Personalization epochs: n/a (geographic)
+  Evaluation mode: local
+[create_client_models] stid: built 10 client models, total 4.27 MB
+[stid] global model params: 117,868, 0.45 MB
+Round   1/100 |   23.9s (train  21.9s, eval  2.0s) | local MAE   4.5150 RMSE  11.1356 MAPE   9.32%   <- best
+Round   2/100 |   24.9s (train  22.9s, eval  2.0s) | local MAE   4.4522 RMSE  11.0450 MAPE   9.21%   <- best
+Round   3/100 |   26.0s (train  24.0s, eval  1.9s) | local MAE   4.4274 RMSE  11.0099 MAPE   9.07%   <- best
+Round   4/100 |   24.2s (train  22.1s, eval  2.0s) | local MAE   4.3667 RMSE  10.9612 MAPE   8.92%   <- best
+Round   5/100 |   24.5s (train  22.4s, eval  2.1s) | local MAE   4.3818 RMSE  11.0260 MAPE   8.97%
+Round   6/100 |   24.4s (train  22.5s, eval  1.9s) | local MAE   4.3516 RMSE  10.9728 MAPE   8.89%   <- best
+Round   7/100 |   25.0s (train  22.6s, eval  2.3s) | local MAE   4.4179 RMSE  11.1082 MAPE   8.89%
+Round   8/100 |   23.4s (train  21.4s, eval  2.0s) | local MAE   4.3600 RMSE  11.0240 MAPE   8.81%
+Round   9/100 |   22.3s (train  20.3s, eval  2.0s) | local MAE   4.3885 RMSE  11.0777 MAPE   8.82%
+Round  10/100 |   23.7s (train  21.7s, eval  2.0s) | local MAE   4.3834 RMSE  11.0988 MAPE   8.78%
+  [plateau] no improvement for 5 rounds: LR 1.00e-03 -> 5.00e-04
+Round  11/100 |   21.7s (train  19.8s, eval  1.8s) | local MAE   4.4069 RMSE  11.1078 MAPE   8.74%
+Round  12/100 |   23.7s (train  21.8s, eval  2.0s) | local MAE   4.3725 RMSE  11.0910 MAPE   8.68%
+Round  13/100 |   24.5s (train  22.5s, eval  2.0s) | local MAE   4.3380 RMSE  11.0382 MAPE   8.72%   <- best
+Round  14/100 |   25.0s (train  23.0s, eval  2.0s) | local MAE   4.3479 RMSE  11.0839 MAPE   8.63%
+Round  15/100 |   25.2s (train  23.1s, eval  2.1s) | local MAE   4.3547 RMSE  11.0868 MAPE   8.69%
+Round  16/100 |   25.1s (train  23.1s, eval  2.0s) | local MAE   4.3631 RMSE  11.1053 MAPE   8.66%
+Round  17/100 |   24.3s (train  22.3s, eval  2.0s) | local MAE   4.3640 RMSE  11.1058 MAPE   8.69%
+  [plateau] no improvement for 5 rounds: LR 5.00e-04 -> 2.50e-04
+Round  18/100 |   24.6s (train  22.6s, eval  2.0s) | local MAE   4.4042 RMSE  11.2074 MAPE   8.65%
+Round  19/100 |   23.5s (train  21.5s, eval  2.0s) | local MAE   4.3671 RMSE  11.1483 MAPE   8.63%
+Round  20/100 |   25.2s (train  22.9s, eval  2.4s) | local MAE   4.3671 RMSE  11.1360 MAPE   8.63%
+Round  21/100 |   24.9s (train  22.9s, eval  2.0s) | local MAE   4.3443 RMSE  11.1014 MAPE   8.61%
+Round  22/100 |   24.0s (train  22.0s, eval  2.0s) | local MAE   4.3600 RMSE  11.1340 MAPE   8.60%
+  [plateau] no improvement for 5 rounds: LR 2.50e-04 -> 1.25e-04
+Round  23/100 |   25.6s (train  23.6s, eval  1.9s) | local MAE   4.3553 RMSE  11.1099 MAPE   8.61%
+Round  24/100 |   23.3s (train  21.4s, eval  1.9s) | local MAE   4.3443 RMSE  11.1148 MAPE   8.62%
+Round  25/100 |   25.0s (train  23.0s, eval  2.0s) | local MAE   4.3549 RMSE  11.1314 MAPE   8.61%
+Round  26/100 |   24.6s (train  22.5s, eval  2.0s) | local MAE   4.3513 RMSE  11.1265 MAPE   8.60%
+Round  27/100 |   24.6s (train  22.6s, eval  2.0s) | local MAE   4.3487 RMSE  11.1169 MAPE   8.61%
+  [plateau] no improvement for 5 rounds: LR 1.25e-04 -> 6.25e-05
+Round  28/100 |   25.3s (train  23.2s, eval  2.0s) | local MAE   4.3528 RMSE  11.1257 MAPE   8.62%
+Round  29/100 |   25.2s (train  23.2s, eval  2.0s) | local MAE   4.3442 RMSE  11.1192 MAPE   8.63%
+Round  30/100 |   24.5s (train  22.4s, eval  2.0s) | local MAE   4.3494 RMSE  11.1261 MAPE   8.62%
+Round  31/100 |   24.2s (train  22.2s, eval  2.0s) | local MAE   4.3599 RMSE  11.1466 MAPE   8.62%
+Round  32/100 |   21.5s (train  19.7s, eval  1.8s) | local MAE   4.3524 RMSE  11.1272 MAPE   8.60%
+  [plateau] no improvement for 5 rounds: LR 6.25e-05 -> 3.13e-05
+Round  33/100 |   24.4s (train  22.4s, eval  1.9s) | local MAE   4.3561 RMSE  11.1414 MAPE   8.60%
+Round  34/100 |   24.0s (train  22.0s, eval  2.0s) | local MAE   4.3456 RMSE  11.1216 MAPE   8.61%
+Round  35/100 |   23.4s (train  21.4s, eval  2.0s) | local MAE   4.3500 RMSE  11.1261 MAPE   8.60%
+Round  36/100 |   25.0s (train  23.0s, eval  1.9s) | local MAE   4.3481 RMSE  11.1292 MAPE   8.61%
+Round  37/100 |   25.0s (train  23.0s, eval  2.0s) | local MAE   4.3515 RMSE  11.1344 MAPE   8.61%
+  [plateau] no improvement for 5 rounds: LR 3.13e-05 -> 1.56e-05
+Round  38/100 |   25.4s (train  23.5s, eval  2.0s) | local MAE   4.3464 RMSE  11.1235 MAPE   8.62%
+Round  39/100 |   24.1s (train  22.1s, eval  2.0s) | local MAE   4.3503 RMSE  11.1298 MAPE   8.63%
+Round  40/100 |   24.3s (train  22.5s, eval  1.8s) | local MAE   4.3470 RMSE  11.1195 MAPE   8.62%
+Round  41/100 |   24.6s (train  22.6s, eval  2.0s) | local MAE   4.3507 RMSE  11.1263 MAPE   8.62%
+Round  42/100 |   25.0s (train  23.0s, eval  2.0s) | local MAE   4.3446 RMSE  11.1139 MAPE   8.62%
+  [plateau] no improvement for 5 rounds: LR 1.56e-05 -> 1.00e-05
+Round  43/100 |   22.0s (train  20.0s, eval  2.0s) | local MAE   4.3464 RMSE  11.1207 MAPE   8.62%
+Round  44/100 |   22.3s (train  20.5s, eval  1.8s) | local MAE   4.3462 RMSE  11.1165 MAPE   8.63%
+Round  45/100 |   22.8s (train  20.8s, eval  2.0s) | local MAE   4.3467 RMSE  11.1190 MAPE   8.63%
+Round  46/100 |   24.0s (train  22.0s, eval  2.0s) | local MAE   4.3467 RMSE  11.1189 MAPE   8.63%
+Round  47/100 |   24.5s (train  22.5s, eval  2.0s) | local MAE   4.3501 RMSE  11.1270 MAPE   8.63%
+Round  48/100 |   22.0s (train  20.0s, eval  2.0s) | local MAE   4.3484 RMSE  11.1213 MAPE   8.62%
+Round  49/100 |   20.4s (train  18.5s, eval  2.0s) | local MAE   4.3487 RMSE  11.1226 MAPE   8.63%
+Round  50/100 |   23.1s (train  21.1s, eval  2.0s) | local MAE   4.3507 RMSE  11.1243 MAPE   8.63%
+Round  51/100 |   22.3s (train  20.3s, eval  2.0s) | local MAE   4.3490 RMSE  11.1231 MAPE   8.63%
+Round  52/100 |   25.6s (train  23.6s, eval  2.0s) | local MAE   4.3499 RMSE  11.1257 MAPE   8.63%
+Round  53/100 |   22.9s (train  20.9s, eval  2.0s) | local MAE   4.3504 RMSE  11.1262 MAPE   8.62%
+Round  54/100 |   25.3s (train  23.3s, eval  2.0s) | local MAE   4.3501 RMSE  11.1251 MAPE   8.62%
+Round  55/100 |   23.8s (train  21.9s, eval  1.9s) | local MAE   4.3493 RMSE  11.1244 MAPE   8.62%
+Round  56/100 |   24.7s (train  22.7s, eval  2.0s) | local MAE   4.3485 RMSE  11.1238 MAPE   8.63%
+Round  57/100 |   23.2s (train  21.3s, eval  1.9s) | local MAE   4.3481 RMSE  11.1231 MAPE   8.63%
+Round  58/100 |   23.4s (train  21.3s, eval  2.0s) | local MAE   4.3489 RMSE  11.1256 MAPE   8.62%
+Round  59/100 |   21.5s (train  19.5s, eval  2.0s) | local MAE   4.3491 RMSE  11.1250 MAPE   8.63%
+Round  60/100 |   26.6s (train  24.6s, eval  2.0s) | local MAE   4.3501 RMSE  11.1261 MAPE   8.62%
+Round  61/100 |   23.0s (train  21.0s, eval  2.0s) | local MAE   4.3480 RMSE  11.1229 MAPE   8.63%
+Round  62/100 |   22.0s (train  20.0s, eval  2.0s) | local MAE   4.3486 RMSE  11.1231 MAPE   8.62%
+Round  63/100 |   24.2s (train  22.2s, eval  2.0s) | local MAE   4.3483 RMSE  11.1258 MAPE   8.63%
+Round  64/100 |   26.2s (train  23.9s, eval  2.3s) | local MAE   4.3485 RMSE  11.1259 MAPE   8.62%
+Round  65/100 |   25.2s (train  23.1s, eval  2.1s) | local MAE   4.3467 RMSE  11.1189 MAPE   8.62%
+Round  66/100 |   24.5s (train  22.5s, eval  1.9s) | local MAE   4.3473 RMSE  11.1231 MAPE   8.63%
+Round  67/100 |   25.8s (train  23.4s, eval  2.3s) | local MAE   4.3475 RMSE  11.1247 MAPE   8.62%
+Round  68/100 |   24.9s (train  23.0s, eval  1.9s) | local MAE   4.3497 RMSE  11.1282 MAPE   8.63%
+Round  69/100 |   25.0s (train  23.0s, eval  2.0s) | local MAE   4.3478 RMSE  11.1236 MAPE   8.62%
+Round  70/100 |   26.1s (train  23.8s, eval  2.3s) | local MAE   4.3490 RMSE  11.1258 MAPE   8.62%
+Round  71/100 |   23.8s (train  21.9s, eval  1.9s) | local MAE   4.3507 RMSE  11.1275 MAPE   8.62%
+Round  72/100 |   24.8s (train  22.8s, eval  2.0s) | local MAE   4.3493 RMSE  11.1254 MAPE   8.62%
+Round  73/100 |   24.3s (train  22.3s, eval  1.9s) | local MAE   4.3508 RMSE  11.1287 MAPE   8.62%
+Round  74/100 |   23.8s (train  21.4s, eval  2.4s) | local MAE   4.3471 RMSE  11.1239 MAPE   8.62%
+Round  75/100 |   26.9s (train  24.6s, eval  2.3s) | local MAE   4.3495 RMSE  11.1279 MAPE   8.62%
+Round  76/100 |   25.0s (train  23.0s, eval  2.0s) | local MAE   4.3508 RMSE  11.1309 MAPE   8.63%
+Round  77/100 |   25.0s (train  23.0s, eval  2.0s) | local MAE   4.3496 RMSE  11.1295 MAPE   8.62%
+Round  78/100 |   24.3s (train  22.4s, eval  1.9s) | local MAE   4.3488 RMSE  11.1242 MAPE   8.62%
+Round  79/100 |   24.4s (train  22.4s, eval  2.0s) | local MAE   4.3485 RMSE  11.1264 MAPE   8.62%
+Round  80/100 |   24.0s (train  22.0s, eval  2.0s) | local MAE   4.3478 RMSE  11.1251 MAPE   8.62%
+Round  81/100 |   19.9s (train  17.6s, eval  2.3s) | local MAE   4.3494 RMSE  11.1283 MAPE   8.62%
+Round  82/100 |   23.7s (train  21.6s, eval  2.1s) | local MAE   4.3475 RMSE  11.1260 MAPE   8.62%
+Round  83/100 |   24.6s (train  22.6s, eval  1.9s) | local MAE   4.3489 RMSE  11.1280 MAPE   8.62%
+Round  84/100 |   24.9s (train  22.8s, eval  2.1s) | local MAE   4.3509 RMSE  11.1311 MAPE   8.62%
+Round  85/100 |   24.8s (train  22.7s, eval  2.1s) | local MAE   4.3485 RMSE  11.1271 MAPE   8.62%
+Round  86/100 |   24.5s (train  22.5s, eval  1.9s) | local MAE   4.3485 RMSE  11.1273 MAPE   8.62%
+Round  87/100 |   24.0s (train  22.0s, eval  1.9s) | local MAE   4.3499 RMSE  11.1308 MAPE   8.62%
+Round  88/100 |   22.6s (train  20.8s, eval  1.8s) | local MAE   4.3505 RMSE  11.1337 MAPE   8.62%
+Round  89/100 |   21.9s (train  19.9s, eval  2.0s) | local MAE   4.3488 RMSE  11.1275 MAPE   8.61%
+Round  90/100 |   24.9s (train  22.8s, eval  2.0s) | local MAE   4.3481 RMSE  11.1291 MAPE   8.61%
+Round  91/100 |   22.5s (train  20.5s, eval  2.0s) | local MAE   4.3496 RMSE  11.1283 MAPE   8.62%
+Round  92/100 |   21.7s (train  19.7s, eval  2.0s) | local MAE   4.3502 RMSE  11.1330 MAPE   8.62%
+Round  93/100 |   18.8s (train  16.9s, eval  1.8s) | local MAE   4.3516 RMSE  11.1343 MAPE   8.62%
+Round  94/100 |   24.3s (train  22.3s, eval  2.0s) | local MAE   4.3510 RMSE  11.1309 MAPE   8.62%
+Round  95/100 |   24.7s (train  22.7s, eval  2.0s) | local MAE   4.3501 RMSE  11.1315 MAPE   8.62%
+Round  96/100 |   21.4s (train  19.4s, eval  2.0s) | local MAE   4.3484 RMSE  11.1278 MAPE   8.62%
+Round  97/100 |   24.7s (train  22.8s, eval  1.9s) | local MAE   4.3509 RMSE  11.1323 MAPE   8.63%
+Round  98/100 |   24.5s (train  22.4s, eval  2.0s) | local MAE   4.3487 RMSE  11.1295 MAPE   8.62%
+Round  99/100 |   24.9s (train  22.9s, eval  2.0s) | local MAE   4.3489 RMSE  11.1312 MAPE   8.62%
+Round 100/100 |   23.1s (train  21.0s, eval  2.0s) | local MAE   4.3507 RMSE  11.1357 MAPE   8.62%
+
+=== Training Complete ===
+Best validation MAE: 4.3380 (round 13)
+
+=== Final Test Evaluation ===
+[local]  Test MAE: 4.4942 +/- 0.5533, RMSE: 11.6776, MAPE: 9.39%
+Per-horizon LOCAL test metrics (avg across clients):
+  horizon |       MAE      RMSE    MAPE%
+        1 |    2.5350    6.3864     5.78
+        2 |    3.0953    8.0365     6.91
+        3 |    3.5193    9.2002     7.73
+        4 |    3.8853   10.1683     8.39
+        5 |    4.2217   10.9966     8.97
+        6 |    4.5325   11.7038     9.50
+        7 |    4.8066   12.2983     9.98
+        8 |    5.0476   12.8074    10.40
+        9 |    5.2592   13.2565    10.74
+       10 |    5.4652   13.6719    11.08
+       11 |    5.6743   14.0699    11.42
+       12 |    5.8884   14.4598    11.78
+
+=== Communication Cost ===
+Total client model size: 4.27 MB
+Total rounds: 100
+Total data communicated: 851.25 MB
+[artifacts] wrote fedgtfp-metr-la-seed789 (+ rebuilt combined)
+[cleanup] after seed 4: torch reserved 0 MB
+
+============================================================
+RUN 5/5  strategy=geographic_kmeans  seed=2024
+============================================================
+[FederatedGTFP] Using GPU: NVIDIA GeForce RTX 3090 (23.6 GB)
+[FederatedGTFP] CUDA version: 12.1
+[load_data] geographic + local eval: skipping global loaders; per-client loaders only.
+Using GEOGRAPHIC data split (strategy=geographic_kmeans)
+[GeographicPartitioner.load_metadata] dataset=METR-LA N=207 coord_kind=latlng min/client=20
+[partition_kmeans] sizes: [22, 20, 21, 21, 21, 21, 20, 20, 21, 20]
+[_load_npz_single_feature] STID channels ON -> x is (B,N,3,T): [signal, time-of-day, day-of-week]
+[build_disjoint_client_loaders] client 0: 22 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 1: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 2: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 3: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 4: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 5: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 6: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 7: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 8: 21 sensors, train=19347 val=6449 test=6449 samples
+[build_disjoint_client_loaders] client 9: 20 sensors, train=19347 val=6449 test=6449 samples
+[build_client_chebyshev_polynomials] built K=3 polynomials for 10 clients
+[compute_cross_client_edges] 471 cross-client edges; boundary sensors per client: {0: 16, 1: 20, 2: 21, 3: 18, 4: 19, 5: 21, 6: 16, 7: 12, 8: 18, 9: 18}
+
+Geographic client distribution:
+  Client 0: 22 sensors, 19347 train samples
+  Client 1: 20 sensors, 19347 train samples
+  Client 2: 21 sensors, 19347 train samples
+  Client 3: 21 sensors, 19347 train samples
+  Client 4: 21 sensors, 19347 train samples
+  Client 5: 21 sensors, 19347 train samples
+  Client 6: 20 sensors, 19347 train samples
+  Client 7: 20 sensors, 19347 train samples
+  Client 8: 21 sensors, 19347 train samples
+  Client 9: 20 sensors, 19347 train samples
+  Cross-client edges: 471
+  Heterogeneity ratio: 1.10x
+  [artifacts] boundary topology -> /opt/data/private/projects/paper2/fedgtfp/fedgtfp_results/boundary/fedgtfp-metr-la-geographic_kmeans-c10-STIDBB.json
+
+Optimization settings:
+  FedProx mu: 0.0
+  Graph regularization: False (schedule=ramp)
+  Local epochs: 1
+  Server momentum (FedAvgM): 0
+  Dropout: 0.1
+  Adaptive graph: True (emb_dim=16)
+  Loss: huber
+  Warmup rounds: 0
+  Personalization epochs: n/a (geographic)
+  Evaluation mode: local
+[create_client_models] stid: built 10 client models, total 4.27 MB
+[stid] global model params: 117,868, 0.45 MB
+Round   1/100 |   23.9s (train  21.9s, eval  2.0s) | local MAE   4.5277 RMSE  11.1211 MAPE   9.28%   <- best
+Round   2/100 |   25.2s (train  23.1s, eval  2.0s) | local MAE   4.4382 RMSE  11.0463 MAPE   9.16%   <- best
+Round   3/100 |   24.0s (train  21.9s, eval  2.0s) | local MAE   4.3906 RMSE  10.9786 MAPE   8.95%   <- best
+Round   4/100 |   23.7s (train  21.7s, eval  2.0s) | local MAE   4.3733 RMSE  10.9743 MAPE   8.96%   <- best
+Round   5/100 |   24.8s (train  22.8s, eval  2.0s) | local MAE   4.3579 RMSE  10.9670 MAPE   8.88%   <- best
+Round   6/100 |   23.9s (train  21.8s, eval  2.0s) | local MAE   4.3441 RMSE  10.9557 MAPE   8.82%   <- best
+Round   7/100 |   22.7s (train  20.7s, eval  2.0s) | local MAE   4.3375 RMSE  10.9834 MAPE   8.83%   <- best
+Round   8/100 |   23.3s (train  21.3s, eval  2.0s) | local MAE   4.3403 RMSE  11.0126 MAPE   8.77%
+Round   9/100 |   24.1s (train  22.2s, eval  1.9s) | local MAE   4.3185 RMSE  10.9864 MAPE   8.80%   <- best
+Round  10/100 |   19.9s (train  17.9s, eval  1.9s) | local MAE   4.3327 RMSE  10.9640 MAPE   8.77%
+Round  11/100 |   19.9s (train  17.9s, eval  2.0s) | local MAE   4.3502 RMSE  11.0290 MAPE   8.76%
+Round  12/100 |   24.3s (train  22.4s, eval  1.9s) | local MAE   4.3154 RMSE  10.9409 MAPE   8.64%   <- best
+Round  13/100 |   18.2s (train  16.2s, eval  2.0s) | local MAE   4.3446 RMSE  10.9922 MAPE   8.68%
+Round  14/100 |   18.1s (train  16.3s, eval  1.8s) | local MAE   4.3860 RMSE  11.0782 MAPE   8.62%
+Round  15/100 |   23.7s (train  21.7s, eval  2.0s) | local MAE   4.3785 RMSE  11.1322 MAPE   8.69%
+Round  16/100 |   22.7s (train  20.7s, eval  2.0s) | local MAE   4.4106 RMSE  11.1724 MAPE   8.66%
+  [plateau] no improvement for 5 rounds: LR 1.00e-03 -> 5.00e-04
+Round  17/100 |   21.3s (train  19.5s, eval  1.8s) | local MAE   4.4256 RMSE  11.1663 MAPE   8.58%
+Round  18/100 |   21.7s (train  19.7s, eval  2.0s) | local MAE   4.3434 RMSE  11.0888 MAPE   8.56%
+Round  19/100 |   23.4s (train  21.4s, eval  2.0s) | local MAE   4.3709 RMSE  11.1736 MAPE   8.56%
+Round  20/100 |   23.9s (train  21.9s, eval  2.0s) | local MAE   4.3479 RMSE  11.1061 MAPE   8.59%
+Round  21/100 |   22.9s (train  20.9s, eval  2.0s) | local MAE   4.3532 RMSE  11.1026 MAPE   8.51%
+  [plateau] no improvement for 5 rounds: LR 5.00e-04 -> 2.50e-04
+Round  22/100 |   21.0s (train  19.0s, eval  2.0s) | local MAE   4.3799 RMSE  11.1761 MAPE   8.55%
+Round  23/100 |   24.9s (train  22.9s, eval  2.0s) | local MAE   4.3584 RMSE  11.1450 MAPE   8.55%
+Round  24/100 |   24.9s (train  22.9s, eval  1.9s) | local MAE   4.3510 RMSE  11.1451 MAPE   8.50%
+Round  25/100 |   23.4s (train  21.4s, eval  2.0s) | local MAE   4.3606 RMSE  11.1450 MAPE   8.48%
+Round  26/100 |   22.6s (train  20.6s, eval  2.0s) | local MAE   4.3618 RMSE  11.1597 MAPE   8.48%
+  [plateau] no improvement for 5 rounds: LR 2.50e-04 -> 1.25e-04
+Round  27/100 |   25.1s (train  23.1s, eval  2.0s) | local MAE   4.4065 RMSE  11.2633 MAPE   8.47%
+Round  28/100 |   23.7s (train  21.7s, eval  2.0s) | local MAE   4.3811 RMSE  11.2032 MAPE   8.50%
+Round  29/100 |   23.5s (train  21.5s, eval  2.0s) | local MAE   4.3712 RMSE  11.1922 MAPE   8.50%
+Round  30/100 |   22.0s (train  20.0s, eval  1.9s) | local MAE   4.3842 RMSE  11.2236 MAPE   8.48%
+Round  31/100 |   24.1s (train  22.1s, eval  2.0s) | local MAE   4.3851 RMSE  11.2183 MAPE   8.46%
+  [plateau] no improvement for 5 rounds: LR 1.25e-04 -> 6.25e-05
+Round  32/100 |   24.6s (train  22.8s, eval  1.8s) | local MAE   4.3637 RMSE  11.1632 MAPE   8.45%
+Round  33/100 |   23.8s (train  21.8s, eval  2.0s) | local MAE   4.3775 RMSE  11.2075 MAPE   8.48%
+Round  34/100 |   20.1s (train  18.2s, eval  1.8s) | local MAE   4.3815 RMSE  11.2101 MAPE   8.50%
+Round  35/100 |   24.2s (train  22.1s, eval  2.0s) | local MAE   4.3855 RMSE  11.2302 MAPE   8.49%
+Round  36/100 |   23.8s (train  21.8s, eval  1.9s) | local MAE   4.3831 RMSE  11.2235 MAPE   8.49%
+  [plateau] no improvement for 5 rounds: LR 6.25e-05 -> 3.13e-05
+Round  37/100 |   24.9s (train  23.0s, eval  2.0s) | local MAE   4.3712 RMSE  11.1998 MAPE   8.50%
+Round  38/100 |   24.7s (train  22.7s, eval  2.0s) | local MAE   4.3685 RMSE  11.1893 MAPE   8.50%
+Round  39/100 |   24.7s (train  22.7s, eval  2.0s) | local MAE   4.3709 RMSE  11.1928 MAPE   8.50%
+Round  40/100 |   23.5s (train  21.5s, eval  2.0s) | local MAE   4.3761 RMSE  11.2050 MAPE   8.49%
+Round  41/100 |   24.3s (train  22.3s, eval  2.0s) | local MAE   4.3780 RMSE  11.2128 MAPE   8.50%
+  [plateau] no improvement for 5 rounds: LR 3.13e-05 -> 1.56e-05
+Round  42/100 |   23.6s (train  21.6s, eval  2.0s) | local MAE   4.3758 RMSE  11.2080 MAPE   8.51%
+Round  43/100 |   23.8s (train  21.8s, eval  2.0s) | local MAE   4.3771 RMSE  11.2061 MAPE   8.50%
+Round  44/100 |   24.0s (train  22.0s, eval  2.0s) | local MAE   4.3755 RMSE  11.2042 MAPE   8.51%
+Round  45/100 |   23.7s (train  21.7s, eval  2.0s) | local MAE   4.3746 RMSE  11.2006 MAPE   8.50%
+Round  46/100 |   20.8s (train  18.9s, eval  1.8s) | local MAE   4.3779 RMSE  11.2088 MAPE   8.51%
+  [plateau] no improvement for 5 rounds: LR 1.56e-05 -> 1.00e-05
+Round  47/100 |   20.9s (train  18.9s, eval  1.9s) | local MAE   4.3765 RMSE  11.2087 MAPE   8.50%
+Round  48/100 |   23.3s (train  21.3s, eval  2.0s) | local MAE   4.3814 RMSE  11.2153 MAPE   8.52%
+Round  49/100 |   22.8s (train  20.9s, eval  1.8s) | local MAE   4.3800 RMSE  11.2118 MAPE   8.51%
+Round  50/100 |   24.4s (train  22.4s, eval  2.0s) | local MAE   4.3774 RMSE  11.2059 MAPE   8.51%
+Round  51/100 |   23.1s (train  21.2s, eval  2.0s) | local MAE   4.3783 RMSE  11.2068 MAPE   8.51%
+Round  52/100 |   18.0s (train  16.1s, eval  1.8s) | local MAE   4.3795 RMSE  11.2101 MAPE   8.52%
+Round  53/100 |   21.8s (train  19.8s, eval  2.0s) | local MAE   4.3813 RMSE  11.2144 MAPE   8.51%
+Round  54/100 |   21.4s (train  19.5s, eval  1.9s) | local MAE   4.3792 RMSE  11.2109 MAPE   8.52%
+Round  55/100 |   23.6s (train  21.8s, eval  1.8s) | local MAE   4.3784 RMSE  11.2081 MAPE   8.51%
+Round  56/100 |   22.6s (train  20.6s, eval  2.0s) | local MAE   4.3825 RMSE  11.2188 MAPE   8.51%
+Round  57/100 |   21.9s (train  20.0s, eval  2.0s) | local MAE   4.3781 RMSE  11.2073 MAPE   8.51%
+Round  58/100 |   23.9s (train  21.9s, eval  2.0s) | local MAE   4.3744 RMSE  11.2015 MAPE   8.52%
+Round  59/100 |   24.8s (train  22.9s, eval  1.9s) | local MAE   4.3768 RMSE  11.2072 MAPE   8.51%
+Round  60/100 |   24.7s (train  22.8s, eval  2.0s) | local MAE   4.3785 RMSE  11.2119 MAPE   8.52%
+Round  61/100 |   24.9s (train  23.0s, eval  1.9s) | local MAE   4.3802 RMSE  11.2137 MAPE   8.51%
+Round  62/100 |   23.9s (train  21.9s, eval  2.0s) | local MAE   4.3783 RMSE  11.2080 MAPE   8.51%
+Round  63/100 |   24.1s (train  22.1s, eval  1.9s) | local MAE   4.3764 RMSE  11.2033 MAPE   8.51%
+Round  64/100 |   21.4s (train  19.5s, eval  1.9s) | local MAE   4.3798 RMSE  11.2121 MAPE   8.51%
+Round  65/100 |   21.3s (train  19.3s, eval  2.0s) | local MAE   4.3809 RMSE  11.2148 MAPE   8.51%
+Round  66/100 |   23.8s (train  21.8s, eval  2.0s) | local MAE   4.3816 RMSE  11.2176 MAPE   8.51%
+Round  67/100 |   22.0s (train  20.0s, eval  2.0s) | local MAE   4.3791 RMSE  11.2118 MAPE   8.51%
+Round  68/100 |   22.5s (train  20.5s, eval  1.9s) | local MAE   4.3795 RMSE  11.2124 MAPE   8.51%
+Round  69/100 |   21.2s (train  19.2s, eval  1.9s) | local MAE   4.3800 RMSE  11.2133 MAPE   8.51%
+Round  70/100 |   25.1s (train  23.0s, eval  2.0s) | local MAE   4.3743 RMSE  11.2017 MAPE   8.51%
+Round  71/100 |   23.2s (train  21.3s, eval  2.0s) | local MAE   4.3796 RMSE  11.2128 MAPE   8.51%
+Round  72/100 |   22.6s (train  20.6s, eval  2.0s) | local MAE   4.3785 RMSE  11.2126 MAPE   8.51%
+Round  73/100 |   23.4s (train  21.4s, eval  2.0s) | local MAE   4.3784 RMSE  11.2113 MAPE   8.51%
+Round  74/100 |   24.8s (train  22.9s, eval  1.9s) | local MAE   4.3805 RMSE  11.2162 MAPE   8.51%
+Round  75/100 |   22.5s (train  20.6s, eval  1.9s) | local MAE   4.3805 RMSE  11.2162 MAPE   8.51%
+Round  76/100 |   24.5s (train  22.5s, eval  2.0s) | local MAE   4.3798 RMSE  11.2160 MAPE   8.51%
+Round  77/100 |   22.1s (train  20.1s, eval  2.0s) | local MAE   4.3789 RMSE  11.2131 MAPE   8.51%
+Round  78/100 |   24.3s (train  22.3s, eval  2.0s) | local MAE   4.3801 RMSE  11.2144 MAPE   8.51%
+Round  79/100 |   24.2s (train  22.2s, eval  2.0s) | local MAE   4.3829 RMSE  11.2224 MAPE   8.51%
+Round  80/100 |   24.4s (train  22.4s, eval  2.0s) | local MAE   4.3781 RMSE  11.2103 MAPE   8.51%
+Round  81/100 |   24.6s (train  22.6s, eval  2.0s) | local MAE   4.3797 RMSE  11.2155 MAPE   8.51%
+Round  82/100 |   24.4s (train  22.4s, eval  2.0s) | local MAE   4.3784 RMSE  11.2131 MAPE   8.51%
+Round  83/100 |   20.6s (train  18.6s, eval  2.0s) | local MAE   4.3797 RMSE  11.2141 MAPE   8.51%
+Round  84/100 |   23.7s (train  21.8s, eval  1.9s) | local MAE   4.3816 RMSE  11.2170 MAPE   8.51%
+Round  85/100 |   22.9s (train  20.9s, eval  2.0s) | local MAE   4.3822 RMSE  11.2201 MAPE   8.51%
+Round  86/100 |   24.3s (train  22.3s, eval  2.0s) | local MAE   4.3803 RMSE  11.2158 MAPE   8.51%
+Round  87/100 |   24.3s (train  22.3s, eval  2.0s) | local MAE   4.3811 RMSE  11.2162 MAPE   8.51%
+Round  88/100 |   21.1s (train  19.2s, eval  1.9s) | local MAE   4.3815 RMSE  11.2193 MAPE   8.51%
+Round  89/100 |   24.9s (train  22.9s, eval  1.9s) | local MAE   4.3807 RMSE  11.2175 MAPE   8.51%
+Round  90/100 |   22.0s (train  20.2s, eval  1.8s) | local MAE   4.3789 RMSE  11.2153 MAPE   8.51%
+Round  91/100 |   24.9s (train  22.9s, eval  2.0s) | local MAE   4.3814 RMSE  11.2204 MAPE   8.51%
+Round  92/100 |   23.2s (train  21.2s, eval  2.0s) | local MAE   4.3832 RMSE  11.2250 MAPE   8.51%
+Round  93/100 |   23.7s (train  21.9s, eval  1.8s) | local MAE   4.3784 RMSE  11.2142 MAPE   8.50%
+Round  94/100 |   24.9s (train  22.9s, eval  1.9s) | local MAE   4.3821 RMSE  11.2196 MAPE   8.51%
+Round  95/100 |   23.6s (train  21.7s, eval  1.8s) | local MAE   4.3797 RMSE  11.2174 MAPE   8.51%
+Round  96/100 |   24.1s (train  22.1s, eval  2.0s) | local MAE   4.3814 RMSE  11.2213 MAPE   8.51%
+Round  97/100 |   22.5s (train  20.5s, eval  2.0s) | local MAE   4.3819 RMSE  11.2204 MAPE   8.50%
+Round  98/100 |   22.6s (train  20.7s, eval  1.9s) | local MAE   4.3827 RMSE  11.2238 MAPE   8.50%
+Round  99/100 |   24.4s (train  22.4s, eval  2.0s) | local MAE   4.3803 RMSE  11.2179 MAPE   8.51%
+Round 100/100 |   22.4s (train  20.4s, eval  1.9s) | local MAE   4.3819 RMSE  11.2224 MAPE   8.50%
+
+=== Training Complete ===
+Best validation MAE: 4.3154 (round 12)
+
+=== Final Test Evaluation ===
+[local]  Test MAE: 4.5210 +/- 0.5550, RMSE: 11.6711, MAPE: 9.36%
+Per-horizon LOCAL test metrics (avg across clients):
+  horizon |       MAE      RMSE    MAPE%
+        1 |    2.5720    6.4296     5.82
+        2 |    3.1179    8.0985     6.92
+        3 |    3.5376    9.2393     7.72
+        4 |    3.9137   10.1989     8.40
+        5 |    4.2526   11.0174     8.99
+        6 |    4.5624   11.7060     9.50
+        7 |    4.8318   12.2674     9.96
+        8 |    5.0712   12.7660    10.34
+        9 |    5.2853   13.2210    10.68
+       10 |    5.4908   13.6383    11.00
+       11 |    5.7008   14.0397    11.33
+       12 |    5.9154   14.4352    11.67
+
+=== Communication Cost ===
+Total client model size: 4.27 MB
+Total rounds: 100
+Total data communicated: 851.25 MB
+[artifacts] wrote fedgtfp-metr-la-seed2024 (+ rebuilt combined)
+[cleanup] after seed 5: torch reserved 0 MB
+
+Partition: sensors/client=[22, 20, 21, 21, 21, 21, 20, 20, 21, 20], heterogeneity_ratio=1.1, cross_client_edges=471
+
+============================================================
+GEOGRAPHIC SUMMARY (this process)
+============================================================
+Test MAE:  4.5070 +/- 0.0119 CI95=[4.490410249149384, 4.52353992708963]
+Test RMSE: 11.6636 +/- 0.0141
+Test MAPE: 9.42% +/- 0.06%
+
+Per-horizon test metrics (mean +/- std across seeds):
+    h |               MAE |              RMSE |           MAPE%
+    1 |    2.558 +/- 0.015 |    6.409 +/- 0.021 |   5.82 +/- 0.03
+    2 |    3.110 +/- 0.012 |    8.069 +/- 0.027 |   6.95 +/- 0.03
+    3 |    3.525 +/- 0.013 |    9.207 +/- 0.028 |   7.75 +/- 0.03
+    4 |    3.894 +/- 0.014 |   10.167 +/- 0.026 |   8.42 +/- 0.03
+    5 |    4.233 +/- 0.014 |   10.993 +/- 0.017 |   9.01 +/- 0.04
+    6 |    4.543 +/- 0.015 |   11.691 +/- 0.015 |   9.54 +/- 0.05
+    7 |    4.814 +/- 0.013 |   12.270 +/- 0.017 |  10.01 +/- 0.06
+    8 |    5.058 +/- 0.012 |   12.781 +/- 0.016 |  10.42 +/- 0.08
+    9 |    5.274 +/- 0.016 |   13.228 +/- 0.020 |  10.77 +/- 0.09
+   10 |    5.480 +/- 0.018 |   13.642 +/- 0.022 |  11.10 +/- 0.10
+   11 |    5.690 +/- 0.019 |   14.043 +/- 0.020 |  11.44 +/- 0.11
+   12 |    5.904 +/- 0.022 |   14.433 +/- 0.022 |  11.80 +/- 0.12
+
+Artifacts written under /opt/data/private/projects/paper2/fedgtfp/fedgtfp_results/ for 'fedgtfp-metr-la-*':
+  logs/                 per-round MAE/RMSE/MAPE/time/improvement
+  results/              overall + per-seed + timing (+ combined summary)
+  prediction/fedgtfp/   y_true vs y_pred (.npz)
+  horizon/fedgtfp/      per-horizon + 15/30/45/60-min highlights
+  per-client-horizon/fedgtfp/  per-client per-horizon
